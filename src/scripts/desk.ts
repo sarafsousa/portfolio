@@ -1,12 +1,14 @@
-const folio = document.querySelector<HTMLElement>('.folio')!;
-const stage = folio.querySelector<HTMLElement>('.desk-stage')!;
-const board = folio.querySelector<HTMLElement>('.artboard')!;
-const about = folio.querySelector<HTMLElement>('.about-marker')!;
-const papers = folio.querySelector<HTMLElement>('.spread')!;
-const cover = folio.querySelector<HTMLElement>('.front-layer')!;
-const cue = folio.querySelector<HTMLElement>('.unpack-cue')!;
-const reduced = matchMedia('(prefers-reduced-motion: reduce)');
-const finePointer = matchMedia('(hover: hover) and (pointer: fine)');
+export {};
+
+const folio = document.querySelector<HTMLElement>(".folio")!;
+const stage = folio.querySelector<HTMLElement>(".desk-stage")!;
+const board = folio.querySelector<HTMLElement>(".artboard")!;
+const about = folio.querySelector<HTMLElement>(".about-marker")!;
+const papers = folio.querySelector<HTMLElement>(".spread")!;
+const cover = folio.querySelector<HTMLElement>(".front-layer")!;
+const cue = folio.querySelector<HTMLElement>(".unpack-cue")!;
+const reduced = matchMedia("(prefers-reduced-motion: reduce)");
+const finePointer = matchMedia("(hover: hover) and (pointer: fine)");
 
 const clamp = (value: number) => Math.min(1, Math.max(0, value));
 const ease = (value: number) => value * value * (3 - 2 * value);
@@ -22,16 +24,19 @@ function draw() {
   if (progress === next) return;
   progress = next;
 
-  // The folder clears first. The loose papers swing out, then settle onto the desk.
-  const spread = ease(clamp((next - .035) / .965));
-  board.style.setProperty('--lift', String(ease(clamp(next / .92))));
-  board.style.setProperty('--spread', String(spread));
-  board.style.setProperty('--arc', String(4 * spread * (1 - spread)));
-  board.style.setProperty('--ink-in', String(ease(clamp((next - .53) / .44))));
-  cue.style.opacity = String(1 - clamp(next / .14));
-  cue.inert = next > .14;
-  papers.inert = next < .78;
-  cover.inert = next > .94;
+  // The collage lifts away while the loose papers swing out underneath it.
+  const spread = ease(clamp((next - 0.035) / 0.965));
+  board.style.setProperty("--lift", String(ease(clamp(next / 0.92))));
+  board.style.setProperty("--spread", String(spread));
+  board.style.setProperty("--arc", String(4 * spread * (1 - spread)));
+  board.style.setProperty(
+    "--ink-in",
+    String(ease(clamp((next - 0.53) / 0.44))),
+  );
+  cue.style.opacity = String(1 - clamp(next / 0.14));
+  cue.inert = next > 0.14;
+  papers.inert = next < 0.78;
+  cover.inert = next > 0.35;
 }
 
 function schedule() {
@@ -39,9 +44,20 @@ function schedule() {
 }
 
 function measure() {
-  document.documentElement.classList.toggle('moving-desk', !reduced.matches);
+  document.documentElement.classList.toggle("moving-desk", !reduced.matches);
   if (reduced.matches) {
     papers.inert = cover.inert = cue.inert = false;
+    // A live preference change must not leave the collage lifted off-screen.
+    for (const variable of [
+      "--lift",
+      "--spread",
+      "--arc",
+      "--ink-in",
+      "--pointer",
+    ]) {
+      board.style.removeProperty(variable);
+    }
+    cue.style.removeProperty("opacity");
     return;
   }
   const stickyTop = parseFloat(getComputedStyle(stage).top);
@@ -51,16 +67,21 @@ function measure() {
   draw();
 }
 
-addEventListener('scroll', schedule, { passive: true });
+addEventListener("scroll", schedule, { passive: true });
 new ResizeObserver(measure).observe(stage);
-addEventListener('resize', measure);
-addEventListener('pageshow', measure);
-reduced.addEventListener('change', measure);
+addEventListener("resize", measure);
+addEventListener("pageshow", measure);
+reduced.addEventListener("change", measure);
 
-board.addEventListener('pointermove', event => {
-  if (!finePointer.matches || reduced.matches || progress > .15) return;
+board.addEventListener("pointermove", (event) => {
+  if (!finePointer.matches || reduced.matches || progress > 0.15) return;
   const rect = board.getBoundingClientRect();
-  board.style.setProperty('--pointer', String((event.clientX - rect.left) / rect.width - .5));
+  board.style.setProperty(
+    "--pointer",
+    String((event.clientX - rect.left) / rect.width - 0.5),
+  );
 });
-board.addEventListener('pointerleave', () => board.style.setProperty('--pointer', '0'));
+board.addEventListener("pointerleave", () =>
+  board.style.setProperty("--pointer", "0"),
+);
 measure();

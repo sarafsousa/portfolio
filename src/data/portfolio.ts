@@ -7,14 +7,7 @@ export const studio = {
   discipline,
   designer: 'Sara',
   email: '',
-  profile: [
-    ['Name', name],
-    ['Discipline', discipline, 'pt'],
-    ['Areas of practice', 'Visual identity, editorial & art direction'],
-    ['Favourite medium', 'Paper & ink'],
-    ['Inspired by', 'Everyday ephemera'],
-    ['Currently collecting', 'Printed matter, petals & postcards'],
-  ] as const,
+  intro: 'Expressive type, old printed matter and unexpected colours.',
   about: [
     'I’m Sara Sousa. I work in communication design and love expressive type, old printed matter and unexpected colours.',
     'My ideas tend to start on paper. A photograph, a scribbled word, a scrap of colour. From there, I build visual identities and editorial pieces with a character of their own.',
@@ -24,16 +17,6 @@ export const studio = {
 };
 
 export const photographs = {
-  portrait: {
-    file: 'fashion-study', title: 'Portrait study',
-    alt: 'Side-lit portrait of a woman wearing a ruffled ivory blouse.',
-    width: 820, height: 1230,
-  },
-  window: {
-    file: 'window-study', title: 'Window light',
-    alt: 'A woman in a white shirt beside an open window, photographed in black and white.',
-    width: 860, height: 1290,
-  },
   flower: {
     file: 'anthurium', title: 'Anthurium',
     alt: 'A coral anthurium on a slender stem against a pink background.',

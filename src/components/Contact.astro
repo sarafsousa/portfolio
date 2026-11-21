@@ -1,5 +1,6 @@
 ---
-import { imagePath, photographs, studio } from '../data/portfolio';
+import { deskArt } from '../data/desk-art';
+import { studio } from '../data/portfolio';
 ---
 
 <footer id="contact" class="contact-section" aria-labelledby="contact-title">
@@ -10,7 +11,9 @@ import { imagePath, photographs, studio } from '../data/portfolio';
       <span class="sign-off">Yours, <b class="script">{studio.designer}</b></span>
     </div>
     <div class="postcard-address">
-      <div class="postage" aria-hidden="true"><img src={imagePath(photographs.flower)} width={photographs.flower.width} height={photographs.flower.height} loading="lazy" alt="" /></div>
+      <div class="postage" role="img" aria-label="Cross-stitch of a resting fawn">
+        <span class="art-stitch postage-fawn" style={deskArt.restingFawn}></span>
+      </div>
       <span class="small-label">Correspondence</span>
       <p class="address-line">{studio.name}</p>
       {studio.email

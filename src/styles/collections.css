@@ -4,7 +4,7 @@
 }
 .collection { padding-block: clamp(3.5rem, 7vw, 8.75rem); }
 .collection-head {
-  border-block-start: 1px solid #776f5e;
+  border-block-start: 1px solid var(--taupe);
   padding-block: clamp(2rem, 4.2vw, 5rem) clamp(2.2rem, 4.5vw, 5.5rem);
   display: flex; justify-content: space-between; align-items: flex-end; gap: 2rem;
 }
@@ -66,7 +66,7 @@
 }
 .gallery-print {
   --tilt: -3deg; display: block; padding: 4% 4% 2%;
-  background: #f9f5eb; box-shadow: 1px 3px 6px #4e39293d;
+  background: color-mix(in srgb, var(--paper) 80%, white); box-shadow: 1px 3px 6px #4e39293d;
   color: #363026; text-decoration: none; cursor: zoom-in;
   transform: rotate(var(--tilt)); transition: transform .3s;
 }
@@ -85,7 +85,7 @@
 }
 .gallery-viewer::backdrop { background: #242015d9; }
 html:has(.gallery-viewer[open]) { overflow: hidden; }
-.viewer-paper { position: relative; padding: .75rem clamp(.8rem, 2.2vw, 2rem) 1.3rem; background: #f5eddd; }
+.viewer-paper { position: relative; padding: .75rem clamp(.8rem, 2.2vw, 2rem) 1.3rem; background: var(--paper); }
 .viewer-close, .viewer-controls button {
   font: 700 .875rem/1 var(--label); text-transform: uppercase; letter-spacing: -.02em;
   background: none; border: none; padding: .8rem .25rem;
@@ -96,31 +96,38 @@ html:has(.gallery-viewer[open]) { overflow: hidden; }
 .viewer-caption { padding: .65rem 0 .75rem; }
 .viewer-caption h3 { font: 400 clamp(1.55rem, 3vw, 2.25rem)/1.1 var(--hand); }
 .viewer-count { color: var(--pencil); font-size: .8125rem; }
-.viewer-controls { border-top: 1px solid #8d8372; display: flex; align-items: center; justify-content: space-between; gap: 1.5rem; }
+.viewer-controls { border-top: 1px solid var(--taupe); display: flex; align-items: center; justify-content: space-between; gap: 1.5rem; }
 
 .contact-section { padding-top: clamp(1.5rem, 3vw, 4rem); }
 .postcard {
   width: min(100%, 1060px); margin: 0 auto clamp(3rem, 6.5vw, 8rem);
-  background: linear-gradient(109deg, #e1b1b8, #e8bdc1);
+  background: var(--fibres) center / 280px, var(--cream);
+  background-blend-mode: soft-light;
   padding: clamp(1.6rem, 4.2vw, 4.6rem);
   display: grid; grid-template-columns: 1.15fr 1fr; gap: 5%;
+  border-radius: .35rem;
   box-shadow: 1px 3px 6px #4b392d4d; transform: rotate(-1.2deg);
 }
 .postcard-message { display: flex; flex-direction: column; align-items: flex-start; justify-content: space-between; }
-.postcard h2 { font-size: clamp(2.8rem, 6.2vw, 6.5rem); line-height: 1; letter-spacing: -.045em; white-space: nowrap; }
+.postcard h2 { color: var(--berry); font-size: clamp(2.8rem, 6.2vw, 6.5rem); line-height: 1; letter-spacing: -.045em; white-space: nowrap; }
 .postcard-message p { max-width: 19rem; margin-block: 1.05rem; font-size: clamp(1rem, 1.2vw, 1.3rem); line-height: 1.36; }
 .sign-off { font: 400 1.5rem/1.2 var(--hand); }
 .sign-off .script { margin-left: .35rem; font-size: 2.4rem; }
-.postcard-address { display: flex; flex-direction: column; justify-content: flex-end; border-left: 1px solid #ab7f84; padding-left: 11%; }
+.postcard-address { display: flex; flex-direction: column; justify-content: flex-end; border-left: 1px solid var(--taupe); padding-left: 11%; }
 .postage {
-  align-self: flex-end; width: 19%; aspect-ratio: .79; margin-bottom: 1.1rem; padding: 4px;
-  background: #f6ebd7; border: 2px dotted #bba78d; transform: rotate(5deg);
+  align-self: flex-end; width: clamp(78px, 29%, 124px); aspect-ratio: 1.14; margin-bottom: 1.1rem;
+  display: grid; place-items: center;
+  background: var(--fibres) center / 140px, var(--sage);
+  background-blend-mode: soft-light;
+  border: 4px dotted var(--paper); background-clip: padding-box;
+  outline: 1px solid var(--taupe); outline-offset: -3px;
+  color: var(--berry); transform: rotate(5deg);
 }
-.postage img { width: 100%; height: 100%; object-fit: cover; }
+.postage-fawn { width: 77%; }
 .address-line { display: block; padding: .23em 0; border-bottom: 1px solid #8d7371; font: 400 clamp(1.2rem, 2.5vw, 2.35rem)/1.1 var(--hand); }
 .address-line.pending-address { font-size: clamp(1.12rem, 1.85vw, 1.8rem); }
 .colophon {
-  border-top: 1px solid #776f5e; display: flex; align-items: center; justify-content: space-between; gap: 1rem;
+  border-top: 1px solid var(--taupe); display: flex; align-items: center; justify-content: space-between; gap: 1rem;
   padding: 1.4rem 0 1.65rem; font-size: .875rem;
 }
 
@@ -133,7 +140,7 @@ html:has(.gallery-viewer[open]) { overflow: hidden; }
 .companion-print { width: min(72%, 720px); margin-inline: auto; padding: 1.5%; background: #f7f3e8; transform: rotate(1.5deg); box-shadow: 1px 2px 5px #4a342b42; }
 .companion-print img { width: 100%; height: auto; max-height: 69svh; object-fit: cover; }
 .companion-print figcaption { padding: .7rem 1% 0; font: 400 clamp(1.4rem, 2.4vw, 2.3rem)/1 var(--hand); }
-.project-end { display: flex; align-items: baseline; justify-content: space-between; margin-top: 7%; padding-top: 1.5rem; border-top: 1px solid #8d8372; }
+.project-end { display: flex; align-items: baseline; justify-content: space-between; margin-top: 7%; padding-top: 1.5rem; border-top: 1px solid var(--taupe); }
 .project-end a { font-size: clamp(2.8rem, 5vw, 5.5rem); line-height: 1; text-decoration-thickness: 1px; text-underline-offset: .1em; }
 @media (max-width: 760px) {
   .collection, .contact-section, .project-detail { width: 87%; }
@@ -146,8 +153,8 @@ html:has(.gallery-viewer[open]) { overflow: hidden; }
   .gallery-print:nth-child(3n + 2) { margin-top: 0; }
   .gallery-print figcaption { font-size: clamp(1.1rem, 4.6vw, 1.65rem); }
   .postcard { grid-template-columns: 1fr; gap: 1.65rem; }
-  .postcard-address { position: relative; min-height: 100px; border: 0; border-top: 1px solid #ab7f84; padding: 1rem 22% 0 0; }
-  .postage { position: absolute; right: 0; top: 1.2rem; width: 16%; }
+  .postcard-address { position: relative; min-height: 100px; border: 0; border-top: 1px solid var(--taupe); padding: 1rem calc(clamp(55px, 23%, 78px) + .65rem) 0 0; }
+  .postage { position: absolute; right: 0; top: 1.2rem; width: clamp(55px, 23%, 78px); }
   .colophon { align-items: flex-start; font-size: .8rem; }
   .colophon .text-link { font-size: .75rem; }
   .project-spread { grid-template-columns: 1fr; gap: 2.15rem; margin-bottom: 3.2rem; }

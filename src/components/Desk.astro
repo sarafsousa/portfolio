@@ -1,5 +1,7 @@
 ---
 import { gallery, imagePath, photographs, studio } from '../data/portfolio';
+import { deskArt } from '../data/desk-art';
+import StitchedStar from './StitchedStar.astro';
 import '../styles/desk.css';
 ---
 
@@ -9,46 +11,63 @@ import '../styles/desk.css';
   <div class="desk-stage">
     <div class="artboard">
       <div class="front-layer">
-        <div class="piece folder" aria-hidden="true"></div>
-        <figure class="piece fashion-print">
-          <img src={imagePath(photographs.portrait)} alt={photographs.portrait.alt} width={photographs.portrait.width} height={photographs.portrait.height} fetchpriority="high" />
+        <div class="piece art-image backing-folder" style={deskArt.folder} aria-hidden="true"></div>
+        <div class="piece rose-paper torn-paper" aria-hidden="true"></div>
+        <div class="piece sage-paper torn-paper" aria-hidden="true"></div>
+        <div class="piece corner-paper torn-paper" aria-hidden="true"></div>
+        <div class="piece art-image order-slip" style={deskArt.paper} aria-hidden="true"></div>
+        <div class="piece tape tape-top" aria-hidden="true"></div>
+        <div class="piece tape tape-bottom" aria-hidden="true"></div>
+        <div class="piece disc" aria-hidden="true"></div>
+
+        <figure class="piece fawn-print" aria-label="Cross-stitch of a resting fawn">
+          <div class="fawn-fabric">
+            <span class="art-stitch resting-fawn" style={deskArt.restingFawn} aria-hidden="true"></span>
+          </div>
+          <span class="print-heart" aria-hidden="true">♡</span>
         </figure>
-        <div class="piece calling-card" aria-hidden="true">
-          <div class="embossed-card"><span class="script">Ss</span><small>{studio.name}</small></div>
+
+        <div class="piece postage-stamp" aria-hidden="true">
+          <span class="stamp-print"><span class="art-stitch" style={deskArt.lily}></span></span>
+          <span class="postmark"><i></i><i></i><i></i></span>
+        </div>
+        <div class="piece postage-stamp side-stamp" aria-hidden="true">
+          <span class="stamp-print"><span class="art-stitch" style={deskArt.flower}></span></span>
         </div>
 
-        <article class="piece dossier" aria-label="Designer profile">
-          <div class="dossier-page">
-            <i class="staple staple-top" aria-hidden="true"></i>
-            <div class="dossier-heading">
-              <p class="dossier-label">From the desk of</p>
-              <p class="dossier-name script">{studio.designer}</p>
-            </div>
-            <dl class="profile-table">
-              {studio.profile.map(([label, value, language], i) => (
-                <div class:list={['profile-field', { 'half-field': i === 3 || i === 4 }]}>
-                  <dt>{label}</dt><dd lang={language}>{value}</dd>
-                </div>
-              ))}
-              <div class="profile-field signed-field"><dt>Signature</dt><dd class="script">{studio.designer}</dd></div>
-            </dl>
-            <div class="ink-stamp" aria-hidden="true"><small>Design dept.</small><span class="script">Ss</span><small>{studio.name}</small></div>
-            <i class="staple staple-bottom" aria-hidden="true"></i>
-          </div>
-        </article>
+        <div class="piece title-paper">
+          <div class="torn-paper title-stock" aria-hidden="true"></div>
+          <span class="art-stitch stitched-name" style={deskArt.name} aria-hidden="true"></span>
+          <span class="art-stitch stitched-fawn" style={deskArt.standingFawn} aria-hidden="true"></span>
+          <p class="hero-discipline" lang="pt">{studio.discipline}</p>
+          <StitchedStar class="title-star" />
+        </div>
+        <span class="piece art-stitch sprig sprig-left" style={deskArt.flower} aria-hidden="true"></span>
+        <span class="piece art-stitch sprig sprig-right" style={deskArt.flower} aria-hidden="true"></span>
+        {['desk-star-left', 'desk-star-top', 'desk-star-right'].map(position => (
+          <StitchedStar class={`piece ${position}`} />
+        ))}
 
-        <figure class="piece instant-print">
-          <img src={imagePath(photographs.window)} alt={photographs.window.alt} width={photographs.window.width} height={photographs.window.height} fetchpriority="high" />
-          <figcaption>{photographs.window.title}</figcaption>
-          <span class="paperclip" aria-hidden="true"></span>
-        </figure>
-        <img class="piece object tray" src="/images/objects/silver-tray.webp" width="620" height="380" alt="" />
-        <img class="piece object flower" src="/images/objects/flower-pin.webp" width="246" height="244" alt="" />
-        <img class="piece object shell" src="/images/objects/turban-shell.webp" width="230" height="244" alt="" />
+        <div class="piece desktop-note">
+          <span class="note-bar">
+            <span class="note-file" aria-hidden="true"></span>
+            <span>about me.txt</span>
+            <span class="note-controls" aria-hidden="true">
+              <span class="note-control note-minimize"></span>
+              <span class="note-control note-maximize"></span>
+              <span class="note-control note-close"></span>
+            </span>
+          </span>
+          <a class="note-body" href="#about">{studio.intro}</a>
+        </div>
+        <a class="piece unpack-cue" href="#about"><StitchedStar /> Scroll to unpack</a>
       </div>
 
       <div class="spread">
         <span class="piece spread-signature script" aria-hidden="true">{studio.name}</span>
+        {['about-star-left', 'about-star-left-small', 'about-star-right', 'about-star-right-small'].map(position => (
+          <StitchedStar class={`piece about-star ${position}`} />
+        ))}
         <div class="piece rose-slip" aria-hidden="true">
           <img src={imagePath(photographs.flower)} width={photographs.flower.width} height={photographs.flower.height} alt="" />
         </div>
@@ -77,11 +96,7 @@ import '../styles/desk.css';
           </div>
         </aside>
       </div>
-      {['star-one', 'star-two', 'star-three', 'star-four'].map(position => (
-        <i class:list={['piece', 'chrome-star', position]} aria-hidden="true"></i>
-      ))}
     </div>
-    <a class="unpack-cue" href="#about"><span class="scroll-rule" aria-hidden="true"></span>Scroll to unpack</a>
   </div>
 </section>
 

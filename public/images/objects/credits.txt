@@ -12,3 +12,10 @@ turban-shell.webp
 Turbo marmoratus antique, photographed by MC van Veen. Released into the public domain by the photographer.
 One shell view was cropped, cut out, and tinted teal.
 https://commons.wikimedia.org/wiki/File:Turbo_marmoratus_antique.jpg
+
+compact-disc.webp
+Audio Compact Disc, scanned at 1200 DPI by Liamz2r, 20 December 2023.
+Released into the public domain by the photographer (Public Domain Mark).
+Resized to 960 x 960 and converted to WebP; original transparency retained.
+https://commons.wikimedia.org/wiki/File:Audio_Compact_Disc.png
+https://creativecommons.org/publicdomain/mark/1.0/

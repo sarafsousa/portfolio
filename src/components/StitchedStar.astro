@@ -1,0 +1,37 @@
+---
+interface Props {
+  class?: string;
+}
+
+const pattern = [
+  '....x....',
+  '....x....',
+  '....x....',
+  '...x.x...',
+  'xxx.x.xxx',
+  '...x.x...',
+  '....x....',
+  '....x....',
+  '....x....',
+];
+---
+
+<span class:list={['stitched-star', Astro.props.class]} aria-hidden="true">
+  {pattern.flatMap((row, y) => [...row].map((cell, x) => cell === 'x' && (
+    <i style={{ 'grid-area': `${y + 1} / ${x + 1}` }}></i>
+  )))}
+</span>
+
+<style>
+  .stitched-star {
+    display: grid;
+    grid-template: repeat(9, 1fr) / repeat(9, 1fr);
+    aspect-ratio: 1;
+    pointer-events: none;
+  }
+  .stitched-star i {
+    background:
+      linear-gradient(45deg, transparent 41%, currentColor 43% 57%, transparent 59%),
+      linear-gradient(-45deg, transparent 41%, currentColor 43% 57%, transparent 59%);
+  }
+</style>
