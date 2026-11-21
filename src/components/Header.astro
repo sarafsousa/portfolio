@@ -1,0 +1,74 @@
+---
+import { studio } from '../data/portfolio';
+
+const home = Astro.url.pathname === '/';
+const links = [
+  { id: 'home', label: 'Home' },
+  { id: 'about', label: 'About' },
+  { id: 'work', label: 'Selected work' },
+  { id: 'gallery', label: 'Art gallery' },
+  { id: 'contact', label: 'Contact' },
+];
+const href = (id: string) => `${home ? '' : '/'}#${id}`;
+---
+
+<header class="masthead">
+  <a class="wordmark script" href={href('home')} aria-label={`${studio.name}, home`}>{studio.name}</a>
+  <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="primary-nav">
+    <span class="menu-label">Menu</span><span class="menu-lines" aria-hidden="true"></span>
+  </button>
+  <nav id="primary-nav" class="main-nav" aria-label="Main navigation">
+    {links.map(({ id, label }) => (
+      <a href={href(id)} data-nav={id} aria-current={(home ? id === 'home' : id === 'work') ? 'location' : undefined}>{label}</a>
+    ))}
+  </nav>
+</header>
+
+<script>
+  const header = document.querySelector<HTMLElement>('.masthead')!;
+  const button = header.querySelector<HTMLButtonElement>('.menu-toggle')!;
+  const label = button.querySelector<HTMLElement>('.menu-label')!;
+  function setMenu(open: boolean) {
+    button.setAttribute('aria-expanded', String(open));
+    label.textContent = open ? 'Close' : 'Menu';
+    header.classList.toggle('menu-open', open);
+  }
+  button.addEventListener('click', () => setMenu(button.getAttribute('aria-expanded') !== 'true'));
+  header.querySelector('nav')?.addEventListener('click', () => setMenu(false));
+  document.addEventListener('click', event => {
+    if (event.target instanceof Node && !header.contains(event.target)) setMenu(false);
+  });
+  document.addEventListener('keydown', event => {
+    if (event.key === 'Escape' && header.classList.contains('menu-open')) {
+      setMenu(false);
+      button.focus();
+    }
+  });
+  matchMedia('(min-width: 761px)').addEventListener('change', () => setMenu(false));
+  header.dataset.ready = '';
+
+  const links = Array.from(header.querySelectorAll<HTMLAnchorElement>('[data-nav]'));
+  const targets = links.flatMap(link => {
+    const target = document.getElementById(link.dataset.nav!);
+    return target ? [{ link, target }] : [];
+  });
+  if (targets.length) {
+    function updateNavigation() {
+      const boundary = header.getBoundingClientRect().bottom + innerHeight * 0.18;
+      const current = [...targets].reverse().find(({ target }) => target.getBoundingClientRect().top <= boundary) ?? targets[0];
+      for (const { link } of targets) {
+        if (link === current.link) link.setAttribute('aria-current', 'location');
+        else link.removeAttribute('aria-current');
+      }
+    }
+    let pending = false;
+    function scheduleNavigation() {
+      if (pending) return;
+      pending = true;
+      requestAnimationFrame(() => { updateNavigation(); pending = false; });
+    }
+    addEventListener('scroll', scheduleNavigation, { passive: true });
+    addEventListener('resize', scheduleNavigation);
+    updateNavigation();
+  }
+</script>

@@ -1,0 +1,71 @@
+---
+import { gallery, imagePath } from '../data/portfolio';
+---
+
+<section class="collection gallery-section" id="gallery" aria-labelledby="gallery-title">
+  <div class="collection-head">
+    <h2 class="script" id="gallery-title">Art gallery</h2>
+    <p>A pinboard of colour, texture and found forms.</p>
+  </div>
+  <div class="gallery-grid">
+    {gallery.map(photo => (
+      <a class="gallery-print" href={imagePath(photo)} aria-label={`Enlarge ${photo.title}`}>
+        <figure>
+          <img src={imagePath(photo)} width={photo.width} height={photo.height} loading="lazy" alt={photo.alt} />
+          <figcaption>{photo.title}</figcaption>
+        </figure>
+      </a>
+    ))}
+  </div>
+</section>
+
+<dialog class="gallery-viewer" aria-label="Art gallery viewer">
+  <div class="viewer-paper">
+    <button class="viewer-close" type="button" autofocus>Close</button>
+    <img class="viewer-image" alt="" />
+    <div class="viewer-caption" aria-live="polite" aria-atomic="true">
+      <h3></h3>
+    </div>
+    <nav class="viewer-controls" aria-label="Browse gallery">
+      <button data-step="-1" type="button">Previous</button>
+      <span class="viewer-count"></span>
+      <button data-step="1" type="button">Next</button>
+    </nav>
+  </div>
+</dialog>
+
+<script>
+  const prints = Array.from(document.querySelectorAll<HTMLAnchorElement>('.gallery-print'));
+  const viewer = document.querySelector<HTMLDialogElement>('.gallery-viewer')!;
+  const image = viewer.querySelector<HTMLImageElement>('.viewer-image')!;
+  const title = viewer.querySelector<HTMLElement>('h3')!;
+  const count = viewer.querySelector<HTMLElement>('.viewer-count')!;
+  let current = 0;
+  function display(index: number) {
+    current = (index + prints.length) % prints.length;
+    const print = prints[current];
+    image.src = print.href;
+    image.alt = print.querySelector('img')!.alt;
+    title.textContent = print.querySelector('figcaption')!.textContent;
+    count.textContent = `${current + 1} / ${prints.length}`;
+  }
+  prints.forEach((print, index) => print.addEventListener('click', event => {
+    if (!viewer.showModal || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+    event.preventDefault();
+    display(index);
+    viewer.showModal();
+  }));
+  viewer.querySelector('.viewer-close')?.addEventListener('click', () => viewer.close());
+  viewer.querySelectorAll<HTMLButtonElement>('[data-step]').forEach(button => {
+    button.addEventListener('click', () => display(current + Number(button.dataset.step)));
+  });
+  viewer.addEventListener('keydown', event => {
+    if (event.key === 'ArrowLeft' || event.key === 'ArrowRight') {
+      event.preventDefault();
+      display(current + (event.key === 'ArrowLeft' ? -1 : 1));
+    }
+  });
+  viewer.addEventListener('click', event => {
+    if (event.target === viewer) viewer.close();
+  });
+</script>

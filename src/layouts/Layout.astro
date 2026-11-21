@@ -1,0 +1,32 @@
+---
+import Header from '../components/Header.astro';
+import { studio } from '../data/portfolio';
+import '../styles/base.css';
+
+interface Props {
+  title: string;
+  description?: string;
+}
+const { title, description = `${studio.name} — ${studio.discipline}. Explore selected work in visual identity, editorial design and art direction, and visit the art gallery.` } = Astro.props;
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#7e884b" />
+    <meta name="description" content={description} />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="preload" href="/fonts/ballet-latin.woff2" as="font" type="font/woff2" crossorigin />
+    <title>{title}</title>
+    <slot name="head" />
+  </head>
+  <body>
+    <a class="skip-link" href="#main">Skip to content</a>
+    <div class="page-paper">
+      <Header />
+      <main id="main"><slot /></main>
+    </div>
+  </body>
+</html>

@@ -1,0 +1,18 @@
+---
+import { imagePath, type Project } from '../data/portfolio';
+interface Props { project: Project; eager?: boolean }
+const { project, eager = false } = Astro.props;
+---
+
+<div class:list={['work-cover', `cover-${project.slug}`]} aria-hidden="true">
+  <img src={imagePath(project.cover)} alt="" width={project.cover.width} height={project.cover.height} loading={eager ? 'eager' : 'lazy'} />
+  {project.slug === 'fleur-forme' && (
+    <div class="cover-lettering"><span>Fleur</span><span class="script">Forme</span></div>
+  )}
+  {project.slug === 'offprint' && (
+    <div class="cover-lettering"><span>Offprint</span><small>A journal of images &amp; objects</small></div>
+  )}
+  {project.slug === 'side-a' && (
+    <div class="cover-lettering"><small>Record sleeve</small><span>Side <i>A</i></span></div>
+  )}
+</div>

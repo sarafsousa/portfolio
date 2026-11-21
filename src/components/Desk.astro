@@ -1,0 +1,88 @@
+---
+import { gallery, imagePath, photographs, studio } from '../data/portfolio';
+import '../styles/desk.css';
+---
+
+<section id="home" class="folio" aria-label="The studio desk">
+  <h1 class="sr-only">{studio.name} — <span lang="pt">{studio.discipline}</span></h1>
+  <div id="about" class="about-marker" tabindex="-1" aria-label="About the studio"></div>
+  <div class="desk-stage">
+    <div class="artboard">
+      <div class="front-layer">
+        <div class="piece folder" aria-hidden="true"></div>
+        <figure class="piece fashion-print">
+          <img src={imagePath(photographs.portrait)} alt={photographs.portrait.alt} width={photographs.portrait.width} height={photographs.portrait.height} fetchpriority="high" />
+        </figure>
+        <div class="piece calling-card" aria-hidden="true">
+          <div class="embossed-card"><span class="script">Ss</span><small>{studio.name}</small></div>
+        </div>
+
+        <article class="piece dossier" aria-label="Designer profile">
+          <div class="dossier-page">
+            <i class="staple staple-top" aria-hidden="true"></i>
+            <div class="dossier-heading">
+              <p class="dossier-label">From the desk of</p>
+              <p class="dossier-name script">{studio.designer}</p>
+            </div>
+            <dl class="profile-table">
+              {studio.profile.map(([label, value, language], i) => (
+                <div class:list={['profile-field', { 'half-field': i === 3 || i === 4 }]}>
+                  <dt>{label}</dt><dd lang={language}>{value}</dd>
+                </div>
+              ))}
+              <div class="profile-field signed-field"><dt>Signature</dt><dd class="script">{studio.designer}</dd></div>
+            </dl>
+            <div class="ink-stamp" aria-hidden="true"><small>Design dept.</small><span class="script">Ss</span><small>{studio.name}</small></div>
+            <i class="staple staple-bottom" aria-hidden="true"></i>
+          </div>
+        </article>
+
+        <figure class="piece instant-print">
+          <img src={imagePath(photographs.window)} alt={photographs.window.alt} width={photographs.window.width} height={photographs.window.height} fetchpriority="high" />
+          <figcaption>{photographs.window.title}</figcaption>
+          <span class="paperclip" aria-hidden="true"></span>
+        </figure>
+        <img class="piece object tray" src="/images/objects/silver-tray.webp" width="620" height="380" alt="" />
+        <img class="piece object flower" src="/images/objects/flower-pin.webp" width="246" height="244" alt="" />
+        <img class="piece object shell" src="/images/objects/turban-shell.webp" width="230" height="244" alt="" />
+      </div>
+
+      <div class="spread">
+        <span class="piece spread-signature script" aria-hidden="true">{studio.name}</span>
+        <div class="piece rose-slip" aria-hidden="true">
+          <img src={imagePath(photographs.flower)} width={photographs.flower.width} height={photographs.flower.height} alt="" />
+        </div>
+        <article class="piece index-sheet">
+          <div class="index-heading">From the studio pinboard</div>
+          <div class="proof-grid">
+            {gallery.map(photo => (
+              <figure><img src={imagePath(photo)} width={photo.width} height={photo.height} alt="" /><figcaption>{photo.title}</figcaption></figure>
+            ))}
+          </div>
+          <a class="index-link" href="#gallery">Open art gallery</a>
+        </article>
+        <article class="piece bio-sheet" aria-labelledby="about-title">
+          <h2 id="about-title" class="script">Inside my<br /><span>studio</span></h2>
+          <div class="letter-body">{studio.about.map(paragraph => <p>{paragraph}</p>)}</div>
+          <a class="letter-seal" href="#work">View selected work</a>
+        </article>
+        <aside class="piece services-sheet" aria-label="Studio practice">
+          <div class="service-fold">
+            <h3>Design practice</h3>
+            <ul>{studio.practice.map(item => <li>{item}</li>)}</ul>
+          </div>
+          <div class="service-fold">
+            <h3>Studio tools</h3>
+            <ul>{studio.materials.map(item => <li>{item}</li>)}</ul>
+          </div>
+        </aside>
+      </div>
+      {['star-one', 'star-two', 'star-three', 'star-four'].map(position => (
+        <i class:list={['piece', 'chrome-star', position]} aria-hidden="true"></i>
+      ))}
+    </div>
+    <a class="unpack-cue" href="#about"><span class="scroll-rule" aria-hidden="true"></span>Scroll to unpack</a>
+  </div>
+</section>
+
+<script src="../scripts/desk.ts"></script>
