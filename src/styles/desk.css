@@ -673,8 +673,8 @@
 .bio-sheet h2 {
     width: 88%;
     text-align: center;
-    font-size: 18.4cqw;
-    line-height: 0.73;
+    font-size: 14cqw;
+    line-height: 1.05;
     letter-spacing: -0.04em;
 }
 .bio-sheet h2 span {
@@ -790,7 +790,7 @@
     --w: 102%;
     --dy: 1.5cqw;
     z-index: 0;
-    font-size: 19.2cqw;
+    font-size: 16cqw;
     line-height: 1;
     white-space: nowrap;
     text-align: center;
@@ -1042,7 +1042,7 @@
         --bow: 10cqw;
     }
     .bio-sheet h2 {
-        font-size: 18.5cqw;
+        font-size: 14cqw;
     }
     .letter-body {
         grid-template-columns: 1fr;
@@ -1074,7 +1074,7 @@
     .spread-signature {
         --x: -1%;
         --y: 114cqw;
-        font-size: 20cqw;
+        font-size: 16cqw;
     }
     .about-star-left {
         --x: 1.9%;

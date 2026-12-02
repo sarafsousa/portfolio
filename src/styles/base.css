@@ -1,6 +1,7 @@
 @font-face {
-  font-family: Ballet;
-  src: url('/fonts/ballet-latin.woff2') format('woff2');
+  font-family: 'Homemade Apple';
+  src: url('/fonts/homemade-apple-latin.woff2') format('woff2');
+  font-weight: 400;
   font-display: swap;
 }
 @font-face {
@@ -28,7 +29,7 @@
   --pencil: #59454a;
   --fibres: url('/images/paper-fibres.webp');
   --grain: url('/images/paper-grain.webp');
-  --script: 'Billa Mount', 'BillaMount', Ballet, 'Brush Script MT', cursive;
+  --script: 'Homemade Apple', 'Brush Script MT', cursive;
   --sans: 'Neue Haas Grotesk Display', Archivo, Arial, sans-serif;
   --label: Bootzy, Archivo, Arial, sans-serif;
   --hand: Caveat, 'Segoe Print', cursive;
@@ -99,8 +100,6 @@ a:focus-visible, button:focus-visible, summary:focus-visible {
 .script {
   font-family: var(--script);
   font-weight: 400;
-  font-optical-sizing: none;
-  font-variation-settings: 'opsz' 20;
 }
 /* Use the cropped bounds of each piece without editing the source artboards. */
 .art-stitch, .art-image { display: block; aspect-ratio: var(--art-ratio); }
@@ -141,7 +140,7 @@ a:focus-visible, button:focus-visible, summary:focus-visible {
   z-index: 1;
   display: inline-block;
   text-decoration: none;
-  font-size: clamp(2.55rem, 4.35vw, 4.65rem);
+  font-size: clamp(2rem, 3.35vw, 3.75rem);
   line-height: 1;
   letter-spacing: -.045em;
   padding: .02em .16em .1em;
@@ -182,7 +181,7 @@ a:focus-visible, button:focus-visible, summary:focus-visible {
 
 @media (max-width: 760px) {
   :root { --nav-h: 64px; }
-  .wordmark { font-size: 2.9rem; transform: translateY(.11em); }
+  .wordmark { font-size: 1.95rem; transform: translateY(.11em); }
   .masthead:not([data-ready]) { height: auto; padding: .4rem 0; }
   .masthead:not([data-ready]) .main-nav {
     position: static; display: flex; justify-content: center;
@@ -211,7 +210,7 @@ a:focus-visible, button:focus-visible, summary:focus-visible {
   .menu-lines { width: 14px; height: 7px; border-block: 1px solid; }
 }
 @media (max-width: 365px) {
-  .wordmark { font-size: 2.1rem; }
+  .wordmark { font-size: 1.55rem; }
 }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { scroll-behavior: auto !important; transition-duration: 0s !important; }
