@@ -5,7 +5,6 @@
     --lift: 0;
     --spread: 0;
     --arc: 0;
-    --ink-in: 0;
     --pointer: 0;
     position: relative;
     isolation: isolate;
@@ -786,22 +785,59 @@
     mix-blend-mode: normal;
     opacity: 1;
 }
-.moving-desk .spread .piece:not(.spread-signature) {
+.moving-desk .spread .piece {
     opacity: clamp(0, (var(--spread) - 0.035) * 3.5, 1);
 }
-.spread-signature {
-    --x: -1%;
-    --y: 37.8cqw;
-    --w: 102%;
-    --dy: 1.5cqw;
-    z-index: 0;
-    font-size: 16cqw;
-    line-height: 1;
-    white-space: nowrap;
-    text-align: center;
-    color: transparent;
-    -webkit-text-stroke: 0.065cqw var(--taupe);
-    opacity: var(--ink-in);
+@media (hover: none) and (pointer: coarse) {
+    /* A fixed blend layer over the whole screen adds work during scroll. */
+    .moving-desk body::after {
+        display: none;
+    }
+    .moving-desk .front-layer {
+        will-change: transform;
+    }
+    .moving-desk .spread {
+        position: absolute;
+        inset: 0;
+        display: block;
+        opacity: 0;
+        will-change: transform, opacity;
+    }
+    .moving-desk .artboard .piece {
+        transform: translate(
+                calc(var(--dx) * var(--t)),
+                calc(var(--dy) * var(--t))
+            )
+            rotate(calc(var(--angle) + var(--turn) * var(--t)));
+    }
+    .moving-desk .front-layer > .piece {
+        --t: 0;
+    }
+    .moving-desk .spread .piece {
+        --t: 1;
+        opacity: 1;
+    }
+
+    @supports (animation-timeline: scroll(root block)) and (animation-range: 0px 1px) {
+        .moving-desk .front-layer {
+            animation: touch-cover-lift ease-in-out both;
+            animation-timeline: scroll(root block);
+            animation-range: 0px calc(var(--travel) * 0.92);
+        }
+        .moving-desk .spread {
+            animation: touch-about-reveal ease-in-out both;
+            animation-timeline: scroll(root block);
+            animation-range: calc(var(--travel) * 0.08) calc(var(--travel) * 0.78);
+        }
+    }
+}
+@keyframes touch-cover-lift {
+    from { transform: translateY(0); }
+    to { transform: translateY(calc(-100% - 18svh)); }
+}
+@keyframes touch-about-reveal {
+    from { transform: translateY(2.5rem); opacity: 0; }
+    to { transform: translateY(0); opacity: 1; }
 }
 .about-flower {
     --x: 6%;
@@ -865,7 +901,6 @@
     width: 100%;
     transform: none;
 }
-:root:not(.moving-desk) .spread-signature,
 :root:not(.moving-desk) .rose-slip {
     display: none;
 }
@@ -1084,11 +1119,6 @@
         --dx: -3cqw;
         --dy: -132cqw;
         --turn: 9deg;
-    }
-    .spread-signature {
-        --x: -1%;
-        --y: 114cqw;
-        font-size: 16cqw;
     }
     .about-star-left {
         --x: 1.9%;
