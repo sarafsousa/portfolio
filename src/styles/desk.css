@@ -643,7 +643,8 @@
     letter-spacing: -0.04em;
 }
 .bio-sheet .about-title {
-    width: 88%;
+    width: 78%;
+    margin-top: 2.5%;
 }
 .about-title img {
     display: block;
@@ -651,22 +652,23 @@
     height: auto;
 }
 .letter-body {
-    padding: 0 8.5%;
+    padding: 0 11%;
     display: grid;
     align-content: start;
     grid-template-columns: 1fr;
     flex: 1;
     width: 100%;
     gap: 0.6em;
-    font-size: clamp(0.82rem, 4.65cqw, 1.24rem);
-    line-height: 1.28;
+    font-size: clamp(0.92rem, 5.5cqw, 1.45rem);
+    line-height: 1.4;
     letter-spacing: -0.035em;
 }
 .letter-seal {
     position: relative;
     z-index: 1;
     margin-top: auto;
-    max-width: 52%;
+    margin-bottom: 2.5%;
+    max-width: 42%;
     text-align: center;
     padding: 4% 6%;
     border: 3px double #e6daca;
