@@ -1,5 +1,5 @@
 ---
-import { pinboard, imagePath, photographs, studio } from '../data/portfolio';
+import { imagePath, photographs, studio } from '../data/portfolio';
 import { deskArt } from '../data/desk-art';
 import StitchedStar from './StitchedStar.astro';
 import '../styles/desk.css';
@@ -63,6 +63,7 @@ import '../styles/desk.css';
       </div>
 
       <div class="spread">
+        <span class="piece art-stitch about-flower" style={deskArt.flower} aria-hidden="true"></span>
         <span class="piece spread-signature script" aria-hidden="true">{studio.name}</span>
         {['about-star-left', 'about-star-left-small', 'about-star-right', 'about-star-right-small'].map(position => (
           <StitchedStar class={`piece about-star ${position}`} />
@@ -70,14 +71,6 @@ import '../styles/desk.css';
         <div class="piece rose-slip" aria-hidden="true">
           <img src={imagePath(photographs.flower)} width={photographs.flower.width} height={photographs.flower.height} loading="lazy" decoding="async" fetchpriority="low" alt="" />
         </div>
-        <article class="piece index-sheet">
-          <div class="index-heading">From the studio pinboard</div>
-          <div class="proof-grid">
-            {pinboard.map(photo => (
-              <figure><img src={imagePath(photo)} width={photo.width} height={photo.height} loading="lazy" decoding="async" fetchpriority="low" alt="" /><figcaption>{photo.title}</figcaption></figure>
-            ))}
-          </div>
-        </article>
         <article class="piece bio-sheet" aria-labelledby="about-title">
           <h2 id="about-title" class="about-title"><img src="/images/about-me-ponto-cruz.svg" alt="About me" width="312" height="63" loading="lazy" decoding="async" /></h2>
           <div class="letter-body">{studio.about.map(paragraph => <p>{paragraph}</p>)}</div>

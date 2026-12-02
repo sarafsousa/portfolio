@@ -610,9 +610,9 @@
 }
 .bio-sheet {
     --bio-paper: #933b5b;
-    --x: 32.2%;
-    --y: 9.1cqw;
-    --w: 29%;
+    --x: 18%;
+    --y: 6.4cqw;
+    --w: 31%;
     --angle: -8deg;
     --dx: 4.2cqw;
     --dy: -0.9cqw;
@@ -653,6 +653,7 @@
 .letter-body {
     padding: 0 8.5%;
     display: grid;
+    align-content: start;
     grid-template-columns: 1fr;
     flex: 1;
     width: 100%;
@@ -682,13 +683,13 @@
 }
 .services-sheet {
     --sage: #6c847a;
-    --x: 77.4%;
+    --x: 66.5%;
     --y: 70cqw;
     --w: 16.8%;
     --angle: 13deg;
     --dx: -9cqw;
-    --dy: -63.4cqw;
-    --turn: 1deg;
+    --dy: -64.5cqw;
+    --turn: -4deg;
     z-index: 3;
     aspect-ratio: 0.4;
     display: flex;
@@ -772,6 +773,17 @@
     -webkit-text-stroke: 0.065cqw var(--taupe);
     opacity: var(--ink-in);
 }
+.about-flower {
+    --x: 6%;
+    --y: 17cqw;
+    --w: 11%;
+    --angle: -9deg;
+    --dx: 1cqw;
+    --dy: 2cqw;
+    color: #5b6146;
+    z-index: 4;
+    pointer-events: none;
+}
 .about-star {
     z-index: 6;
     color: var(--berry);
@@ -812,9 +824,9 @@
     position: relative;
     display: grid;
     align-items: center;
-    grid-template-columns: 1fr 1.08fr 0.64fr;
+    grid-template-columns: 1.08fr 0.64fr;
     gap: 2.4%;
-    width: min(88%, 1360px);
+    width: min(64%, 1000px);
     margin: 5vw auto 6vw;
 }
 :root:not(.moving-desk) .spread .piece {
@@ -830,13 +842,16 @@
 :root:not(.moving-desk) .index-sheet {
     padding: 0 3% 2%;
 }
-:root:not(.moving-desk) .spread .about-star {
+:root:not(.moving-desk) .spread :is(.about-star, .about-flower) {
     position: absolute;
     left: var(--static-x, auto);
     right: var(--static-right, auto);
     top: var(--y);
     width: var(--w);
     transform: rotate(var(--angle));
+}
+:root:not(.moving-desk) .about-flower {
+    --static-x: -12%;
 }
 :root:not(.moving-desk) .about-star-left,
 :root:not(.moving-desk) .about-star-left-small {
@@ -1049,6 +1064,11 @@
         --x: 1.9%;
         --y: 69cqw;
         --w: 5.6%;
+    }
+    .about-flower {
+        --x: 2%;
+        --y: 47cqw;
+        --w: 10%;
     }
     .about-star-left-small {
         --x: 9%;
