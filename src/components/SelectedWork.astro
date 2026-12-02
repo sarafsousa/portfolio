@@ -1,0 +1,183 @@
+---
+import { deskArt } from '../data/desk-art';
+import { selectedWork } from '../data/selected-work';
+
+const artwork = '/images/selected-work';
+---
+
+<section class="selected-work" id="work" aria-labelledby="work-title">
+  <h2 id="work-title" class="selected-work-heading">
+    <img src={`${artwork}/stitched-heading.webp`} alt="Selected Work" width="717" height="95" loading="lazy" decoding="async" />
+  </h2>
+  <ul class="selected-work-grid" role="list">
+    {selectedWork.map(project => (
+      <li class="work-tile">
+        <a class="work-polaroid" href={`${artwork}/${project.slug}.webp`} data-work={project.slug} data-title={project.title}>
+          <img src={`${artwork}/${project.slug}-cover.webp`} alt="" width="342" height="354" loading="lazy" decoding="async" />
+          <span>{project.category}</span>
+        </a>
+      </li>
+    ))}
+    <li class="work-decoration" aria-hidden="true">
+      <span class="art-stitch work-fawn" style={deskArt.standingFawn}></span>
+    </li>
+  </ul>
+
+  <dialog class="selected-work-viewer" aria-labelledby="work-project-title">
+    <div class="work-viewer-bar">
+      <h3 id="work-project-title"></h3>
+      <button type="button" class="text-link work-viewer-close" autofocus>Close</button>
+    </div>
+    <div class="work-viewer-content"></div>
+  </dialog>
+
+  {selectedWork.map(project => (
+    <template id={`work-board-${project.slug}`}>
+      <img class="work-board" src={`${artwork}/${project.slug}.webp`} alt={project.boardAlt} width="1264" height="776" decoding="async" />
+      <div class="sr-only">
+        <ul>{project.metadata.map(line => <li>{line}</li>)}</ul>
+        {project.description.map(paragraph => <p>{paragraph}</p>)}
+      </div>
+    </template>
+  ))}
+</section>
+
+<script>
+  const section = document.querySelector<HTMLElement>('.selected-work')!;
+  const viewer = section.querySelector<HTMLDialogElement>('.selected-work-viewer')!;
+  const title = viewer.querySelector<HTMLElement>('#work-project-title')!;
+  const content = viewer.querySelector<HTMLElement>('.work-viewer-content')!;
+  let trigger: HTMLAnchorElement | undefined;
+
+  if (typeof viewer.showModal === 'function') {
+    for (const link of section.querySelectorAll<HTMLAnchorElement>('[data-work]')) {
+      link.setAttribute('aria-haspopup', 'dialog');
+      link.addEventListener('click', event => {
+        if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+        const template = document.getElementById(`work-board-${link.dataset.work}`) as HTMLTemplateElement;
+        if (!template) return;
+
+        event.preventDefault();
+        trigger = link;
+        title.textContent = link.dataset.title ?? '';
+        content.replaceChildren(template.content.cloneNode(true));
+        viewer.showModal();
+        viewer.scrollTop = 0;
+      });
+    }
+
+    viewer.querySelector('.work-viewer-close')?.addEventListener('click', () => viewer.close());
+    viewer.addEventListener('click', event => {
+      if (event.target === viewer) viewer.close();
+    });
+    viewer.addEventListener('close', () => {
+      content.replaceChildren();
+      trigger?.focus({ preventScroll: true });
+    });
+  }
+</script>
+
+<style>
+  .selected-work {
+    width: min(93%, 84rem);
+    margin-inline: auto;
+    padding-block: clamp(2.6rem, 5.2vw, 4.65rem) clamp(5rem, 10.2vw, 9.5rem);
+  }
+  .selected-work-heading {
+    width: min(54%, 45rem);
+    margin: 0 auto clamp(2.1rem, 4.7vw, 4.25rem);
+  }
+  .selected-work-heading img { width: 100%; height: auto; }
+  .selected-work-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: clamp(1.35rem, 4.6vw, 4rem) clamp(1.5rem, 5.6vw, 5.4rem);
+    padding: 0;
+    margin: 0;
+    list-style: none;
+  }
+  .work-tile { position: relative; z-index: 1; min-width: 0; }
+  .work-polaroid {
+    display: block;
+    padding: 7% 7% 0;
+    background: var(--fibres) center / 230px, #e1e1e0;
+    background-blend-mode: soft-light;
+    box-shadow: 0 2px 6px #372b264d;
+    color: var(--berry);
+    text-decoration: none;
+    transition: transform .24s ease, box-shadow .24s ease;
+  }
+  .work-polaroid img { width: 100%; height: auto; }
+  .work-polaroid span {
+    display: grid;
+    place-items: center;
+    min-height: clamp(3.75rem, 7vw, 6.25rem);
+    padding: .3em .08em;
+    text-align: center;
+    font: 600 clamp(1.12rem, 2.5vw, 2.25rem)/1.1 'Century Gothic', Futura, 'URW Gothic', var(--sans);
+    letter-spacing: -.025em;
+  }
+  .work-polaroid:focus-visible {
+    outline-offset: 4px;
+    box-shadow: 0 5px 12px #372b2659;
+  }
+  @media (hover: hover) and (prefers-reduced-motion: no-preference) {
+    .work-tile { --hover-tilt: -2deg; }
+    .work-tile:nth-child(even) { --hover-tilt: 2deg; }
+    .work-tile:hover .work-polaroid {
+      transform: translateY(-4px) rotate(var(--hover-tilt));
+      box-shadow: 0 5px 12px #372b2659;
+    }
+  }
+  .work-decoration { position: relative; pointer-events: none; }
+  .work-fawn {
+    position: absolute;
+    width: 116.5%;
+    left: -8%;
+    top: -6%;
+    color: var(--rose);
+  }
+
+  .selected-work-viewer {
+    --viewer-gutter: 2rem;
+    box-sizing: border-box;
+    width: min(calc(100% - var(--viewer-gutter)), 80.5rem, calc((100dvh - 8.25rem) * 1.63 + 2rem));
+    max-width: none;
+    max-height: calc(100dvh - var(--viewer-gutter));
+    padding: 0;
+    border: 1px solid var(--taupe);
+    color-scheme: light;
+    background-color: var(--paper, #ede1d0);
+    color: var(--ink);
+    overflow: auto;
+    overscroll-behavior: contain;
+  }
+  .selected-work-viewer::backdrop { background-color: #e3d6bfc7; }
+  :global(html:has(.selected-work-viewer[open])) { overflow: hidden; }
+  .work-viewer-bar {
+    position: sticky;
+    top: 0;
+    z-index: 1;
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 1rem;
+    padding: .85rem clamp(.8rem, 2.4vw, 1.5rem);
+    border-bottom: 1px solid var(--taupe);
+    background: var(--paper);
+    color: var(--berry);
+  }
+  .work-viewer-bar h3 { font-size: clamp(1rem, 2vw, 1.45rem); line-height: 1.2; }
+  .work-viewer-close { flex: none; padding: .35rem; border: 0; background: none; }
+  .work-viewer-content { position: relative; padding: clamp(.55rem, 1.25vw, 1rem); }
+  .work-board { width: 100%; height: auto; margin: auto; }
+
+  @media (max-width: 760px) {
+    .selected-work { width: 90%; padding-bottom: 4.5rem; }
+    .selected-work-heading { width: min(81%, 30rem); }
+    .selected-work-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(.8rem, 4.2vw, 1.6rem); }
+    .work-polaroid span { min-height: clamp(3rem, 9vw, 4rem); font-size: clamp(.95rem, 4.1vw, 1.4rem); }
+    .work-fawn { width: 83%; left: 8%; top: 5%; }
+    .selected-work-viewer { --viewer-gutter: 1rem; }
+  }
+</style>

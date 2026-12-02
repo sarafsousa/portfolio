@@ -1,10 +1,10 @@
 ---
 import Layout from '../layouts/Layout.astro';
 import Desk from '../components/Desk.astro';
-import WorkCover from '../components/WorkCover.astro';
+import SelectedWork from '../components/SelectedWork.astro';
 import Gallery from '../components/Gallery.astro';
 import Contact from '../components/Contact.astro';
-import { projects, studio } from '../data/portfolio';
+import { studio } from '../data/portfolio';
 import '../styles/collections.css';
 ---
 
@@ -13,20 +13,7 @@ import '../styles/collections.css';
     if (!matchMedia('(prefers-reduced-motion: reduce)').matches) document.documentElement.classList.add('moving-desk');
   </script>
   <Desk />
-  <section class="collection work-section" id="work" aria-labelledby="work-title">
-    <div class="collection-head">
-      <h2 class="script" id="work-title">Selected work</h2>
-      <p>Visual identity, editorial design and art direction.</p>
-    </div>
-    <div class="work-grid">
-      {projects.map(project => (
-        <a class="project-print" href={`/work/${project.slug}/`}>
-          <WorkCover project={project} />
-          <div class="project-caption"><h3>{project.title}</h3><span>{project.discipline}</span></div>
-        </a>
-      ))}
-    </div>
-  </section>
+  <SelectedWork />
   <Gallery />
   <Contact />
 </Layout>
