@@ -7,7 +7,7 @@ export const studio = {
   discipline,
   designer: 'Sara',
   email: '',
-  intro: 'Expressive type, old printed matter and unexpected colours.',
+  intro: 'Communication Designer focused on visual storytelling, digital experiences and visual identities.',
   about: [
     'I’m Sara Sousa. I work in communication design and love expressive type, old printed matter and unexpected colours.',
     'My ideas tend to start on paper. A photograph, a scribbled word, a scrap of colour. From there, I build visual identities and editorial pieces with a character of their own.',

@@ -420,10 +420,17 @@
     color: var(--berry);
 }
 
+@font-face {
+    font-family: Alata;
+    src: url("/fonts/alata-latin.woff2") format("woff2");
+    font-weight: 400;
+    font-display: swap;
+}
+
 .desktop-note {
     --x: 6.6%;
     --y: 36.3cqw;
-    --w: 25.6%;
+    --w: 23%;
     --angle: 0.25deg;
     --turn: -3deg;
     --dy: calc(-59cqw - 13svh);
@@ -431,7 +438,7 @@
     z-index: 8;
     display: flex;
     flex-direction: column;
-    min-height: 12.4cqw;
+    min-height: 10.8cqw;
     border: 1px solid color-mix(in srgb, var(--berry), var(--taupe) 40%);
     background-color: var(--paper);
     box-shadow:
@@ -510,8 +517,9 @@
 .note-body {
     display: block;
     flex: 1;
-    padding: 1.3em 1.6em 1.55em;
-    font: 500 clamp(0.82rem, 1.31cqw, 1.34rem)/1.32 var(--mono);
+    padding: 0.8em 0.85em;
+    font: 400 clamp(0.9rem, 1.25cqw, 1.25rem)/1.4 Alata, var(--sans);
+    text-wrap: balance;
     background-color: var(--paper);
     text-decoration: none;
 }
@@ -1009,12 +1017,12 @@
     .desktop-note {
         --x: 7.5%;
         --y: 100.5cqw;
-        --w: 58%;
+        --w: 68%;
         --dy: calc(-150cqw - 8svh);
         min-height: 0;
     }
     .note-body {
-        padding: 0.85em 1em 1em;
+        padding: 0.7em 0.65em;
     }
     .unpack-cue {
         --x: 35%;
@@ -1149,42 +1157,40 @@
 }
 @media (max-width: 350px) and (orientation: portrait) {
     .folio {
-        --board-ratio: 100 / 146;
+        --board-ratio: 100 / 153;
+        --board-width: min(100%, calc(var(--stage-h) / 1.53));
     }
     .desktop-note {
-        --w: 62%;
-    }
-    .note-body {
-        padding: 0.72em 0.85em 0.82em;
+        --w: 70%;
     }
     .unpack-cue {
         --x: 29%;
-        --y: 135cqw;
+        --y: 141.5cqw;
         --w: 62%;
     }
     .about-marker {
-        top: min(146vw, var(--stage-h));
+        top: min(153vw, var(--stage-h));
     }
 }
 @media (max-height: 570px) and (orientation: landscape) {
     .desktop-note {
         --y: 33.5cqw;
-        --w: 30%;
+        --w: 32%;
         min-height: 10cqw;
     }
     .note-bar {
         font-size: 0.7rem;
     }
     .note-body {
-        padding: 0.75em 1em 0.85em;
+        padding: 0.65em 0.7em;
         font-size: 0.78rem;
     }
 }
 @media (max-height: 360px) and (orientation: landscape) {
     .desktop-note {
         --x: 1%;
-        --y: 28cqw;
-        --w: 35.5%;
+        --y: 25.5cqw;
+        --w: 37.5%;
     }
     .unpack-cue {
         --y: 43cqw;
