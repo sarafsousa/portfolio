@@ -518,7 +518,9 @@
     display: block;
     flex: 1;
     padding: 0.8em 0.85em;
-    font: 400 clamp(0.9rem, 1.25cqw, 1.25rem)/1.4 Alata, var(--sans);
+    font:
+        400 clamp(0.9rem, 1.25cqw, 1.25rem)/1.4 Alata,
+        var(--sans);
     text-wrap: balance;
     background-color: var(--paper);
     text-decoration: none;
@@ -530,7 +532,6 @@
 .note-body:focus-visible {
     outline-offset: -3px;
 }
-
 
 /* The papers rearrange into the About spread after the cover lifts. */
 .index-sheet,
@@ -622,8 +623,9 @@
     display: flex;
     flex-direction: column;
     align-items: center;
-    justify-content: space-evenly;
-    padding: 1.6% 0 1.1%;
+    justify-content: flex-start;
+    gap: 5%;
+    padding: 0.6% 0 1.1%;
     background: linear-gradient(
         115deg,
         color-mix(in srgb, var(--bio-paper), white 12%),
@@ -640,21 +642,29 @@
     line-height: 1.05;
     letter-spacing: -0.04em;
 }
-.bio-sheet h2 span {
-    margin-left: 14%;
+.bio-sheet .about-title {
+    width: 88%;
+}
+.about-title img {
+    display: block;
+    width: 100%;
+    height: auto;
 }
 .letter-body {
     padding: 0 8.5%;
     display: grid;
     grid-template-columns: 1fr;
+    flex: 1;
+    width: 100%;
     gap: 0.6em;
-    font-size: clamp(0.74rem, 4.05cqw, 1.12rem);
+    font-size: clamp(0.82rem, 4.65cqw, 1.24rem);
     line-height: 1.28;
     letter-spacing: -0.035em;
 }
 .letter-seal {
     position: relative;
     z-index: 1;
+    margin-top: auto;
     max-width: 52%;
     text-align: center;
     padding: 4% 6%;
@@ -1010,6 +1020,7 @@
         letter-spacing: -0.025em;
     }
     .letter-seal {
+        margin-top: 2%;
         font-size: max(0.68rem, 4.1cqw);
         padding: 3% 5%;
     }
