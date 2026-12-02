@@ -1108,10 +1108,13 @@
     }
 }
 @media (max-width: 760px) and (orientation: portrait) {
+    .moving-desk .bio-sheet {
+        --dy: -20.5cqw;
+    }
     .moving-desk .services-sheet {
         --w: 88%;
         --dx: -78cqw;
-        --dy: -40cqw;
+        --dy: -39cqw;
         --turn: -13deg;
         flex-direction: row;
         aspect-ratio: 4.4;
