@@ -5,24 +5,18 @@ import { studio } from '../data/portfolio';
 
 <footer id="contact" class="contact-section" aria-labelledby="contact-title">
   <div class="postcard">
+    <span class="art-stitch contact-lily" style={deskArt.lily} aria-hidden="true"></span>
     <div class="postcard-message">
-      <h2 class="script" id="contact-title">Drop me a line</h2>
-      <p>For design projects, collaborations and other correspondence.</p>
-      <span class="sign-off">Yours, <b class="script">{studio.designer}</b></span>
+      <h2 id="contact-title"><img src="/images/contact-me.svg" width="439" height="87" alt="Contact me" loading="lazy" decoding="async" /></h2>
+      <p>For design inquiries, collaborations<br class="postcard-line-break" /> or any work-related opportunities.</p>
+      <span class="sign-off">xoxo, <b class="script">{studio.designer}</b></span>
     </div>
     <div class="postcard-address">
-      <div class="postage" role="img" aria-label="Cross-stitch of a resting fawn">
+      <div class="postage" aria-hidden="true">
         <span class="art-stitch postage-fawn" style={deskArt.restingFawn}></span>
       </div>
-      <span class="small-label">Correspondence</span>
       <p class="address-line">{studio.name}</p>
-      {studio.email
-        ? <a class="address-line" href={`mailto:${studio.email}`}>{studio.email}</a>
-        : <p class="address-line pending-address">Studio email coming soon</p>}
+      <a class="address-line" href={`mailto:${studio.email}`}>{studio.email}</a>
     </div>
-  </div>
-  <div class="colophon">
-    <span>{studio.name}</span>
-    <a class="text-link" href="#home">Back to the desk</a>
   </div>
 </footer>

@@ -4,7 +4,7 @@ const name = 'Sara Sousa';
 export const studio = {
   name,
   designer: 'Sara',
-  email: '',
+  email: 'sarafiliparodrigues.s@gmail.com',
   intro: 'Communication Designer focused on visual storytelling, digital experiences and visual identities.',
   about: [
     "Hi! I'm Sara, a Communication Designer based in Lisbon, passionate about creating, experimenting and bringing ideas to life through design.",
