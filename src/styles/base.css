@@ -5,9 +5,9 @@
   font-display: swap;
 }
 @font-face {
-  font-family: Archivo;
-  src: url('/fonts/archivo-latin.woff2') format('woff2');
-  font-weight: 400 800;
+  font-family: Alata;
+  src: url('/fonts/alata-latin.woff2') format('woff2');
+  font-weight: 400;
   font-display: swap;
 }
 @font-face {
@@ -30,8 +30,8 @@
   --fibres: url('/images/paper-fibres.webp');
   --grain: url('/images/paper-grain.webp');
   --script: 'Homemade Apple', 'Brush Script MT', cursive;
-  --sans: 'Neue Haas Grotesk Display', Archivo, Arial, sans-serif;
-  --label: Bootzy, Archivo, Arial, sans-serif;
+  --sans: Alata, Arial, sans-serif;
+  --label: Alata, Arial, sans-serif;
   --hand: Caveat, 'Segoe Print', cursive;
   --mono: 'Courier New', Courier, monospace;
   --nav-h: clamp(64px, 8.8svh, 92px);

@@ -420,13 +420,6 @@
     color: var(--berry);
 }
 
-@font-face {
-    font-family: Alata;
-    src: url("/fonts/alata-latin.woff2") format("woff2");
-    font-weight: 400;
-    font-display: swap;
-}
-
 .desktop-note {
     --x: 6.6%;
     --y: 36.3cqw;
