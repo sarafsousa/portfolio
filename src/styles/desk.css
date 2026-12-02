@@ -445,17 +445,21 @@
 }
 .desktop-note[data-floating] {
     position: fixed;
-    z-index: 50;
+    z-index: 30;
     width: var(--floating-note-width);
     max-width: calc(100% - 16px);
-    max-height: calc(100dvh - 16px);
     transform: none;
 }
 .desktop-note[data-floating][data-page-anchored] {
     position: absolute;
 }
-.desktop-note[data-floating] .note-body {
-    overflow: auto;
+@media (max-height: 360px) {
+    .desktop-note[data-floating] {
+        max-height: calc(100svh - 16px);
+    }
+    .desktop-note[data-floating] .note-body {
+        overflow: auto;
+    }
 }
 .note-bar[data-drag-handle] {
     cursor: grab;

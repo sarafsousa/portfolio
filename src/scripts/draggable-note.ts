@@ -1,9 +1,10 @@
 export function enableNoteDragging(note: HTMLElement, cover: HTMLElement) {
   const bar = note.querySelector<HTMLElement>(".note-bar")!;
   const viewport = document.documentElement;
+  const canHover = matchMedia("(any-hover: hover)");
   const edge = 8;
-  let left = 0;
-  let top = 0;
+  let viewportWidth = viewport.clientWidth;
+  let touchInteraction = false;
   let drag: { id: number; x: number; y: number; left: number; top: number } | null = null;
 
   bar.dataset.dragHandle = "";
@@ -13,10 +14,11 @@ export function enableNoteDragging(note: HTMLElement, cover: HTMLElement) {
   bar.setAttribute("aria-description", "Use the arrow keys to move the window. Press Escape to return it to the desk.");
 
   function move(x: number, y: number) {
-    left = Math.max(edge, Math.min(x, viewport.clientWidth - note.offsetWidth - edge));
-    top = Math.max(edge, Math.min(y, viewport.clientHeight - note.offsetHeight - edge));
-    note.style.left = `${left}px`;
-    note.style.top = `${top}px`;
+    const left = Math.max(edge, Math.min(x, viewport.clientWidth - note.offsetWidth - edge));
+    const top = Math.max(edge, Math.min(y, viewport.clientHeight - note.offsetHeight - edge));
+    const anchored = note.hasAttribute("data-page-anchored");
+    note.style.left = `${left + (anchored ? window.scrollX : 0)}px`;
+    note.style.top = `${top + (anchored ? window.scrollY : 0)}px`;
   }
 
   function anchorToPage() {
@@ -40,14 +42,15 @@ export function enableNoteDragging(note: HTMLElement, cover: HTMLElement) {
     anchorToPage();
   }
 
-  function float() {
+  function float(anchor: boolean) {
     if (note.hasAttribute("data-floating")) return;
     const rect = note.getBoundingClientRect();
-    const refocus = document.activeElement === bar;
+    const refocus = document.activeElement === bar && !touchInteraction;
     note.style.setProperty("--note-unit", `${cover.clientWidth / 100}px`);
     note.style.setProperty("--floating-note-width", `${note.offsetWidth}px`);
-    note.dataset.floating = "";
     document.body.append(note);
+    note.dataset.floating = "";
+    if (anchor) note.dataset.pageAnchored = "";
     move(rect.left, rect.top);
     if (refocus) bar.focus({ preventScroll: true });
   }
@@ -61,11 +64,17 @@ export function enableNoteDragging(note: HTMLElement, cover: HTMLElement) {
     if (!note.contains(document.activeElement)) anchorToPage();
   }
 
-  note.addEventListener("pointerdown", pinToViewport, { capture: true });
+  note.addEventListener("pointerdown", (event) => {
+    touchInteraction = event.pointerType === "touch";
+    if (touchInteraction) anchorToPage();
+    else pinToViewport();
+  }, { capture: true });
   note.addEventListener("pointerleave", (event) => {
     if (event.pointerType === "mouse" && !drag) unfocusNote();
   });
-  note.addEventListener("focusin", pinToViewport);
+  note.addEventListener("focusin", () => {
+    if (!touchInteraction && canHover.matches) pinToViewport();
+  });
   note.addEventListener("focusout", (event) => {
     if (!note.contains(event.relatedTarget as Node | null)) anchorToPage();
   });
@@ -97,7 +106,8 @@ export function enableNoteDragging(note: HTMLElement, cover: HTMLElement) {
     const dy = event.clientY - drag.y;
     if (!note.hasAttribute("data-dragging") && Math.hypot(dx, dy) < 4) return;
 
-    float();
+    // Keep touch drags in document coordinates so swipes can scroll the note natively.
+    float(touchInteraction || !canHover.matches);
     note.dataset.dragging = "";
     move(drag.left + dx, drag.top + dy);
   });
@@ -117,12 +127,16 @@ export function enableNoteDragging(note: HTMLElement, cover: HTMLElement) {
     anchorToPage();
   });
   window.addEventListener("resize", () => {
+    const widthChanged = viewportWidth !== viewport.clientWidth;
+    viewportWidth = viewport.clientWidth;
     if (note.hasAttribute("data-page-anchored")) {
+      if (!widthChanged) return;
       const rect = note.getBoundingClientRect();
       const x = Math.max(edge, Math.min(rect.left, viewport.clientWidth - note.offsetWidth - edge));
       note.style.left = `${x + window.scrollX}px`;
     } else if (note.hasAttribute("data-floating")) {
-      move(left, top);
+      const rect = note.getBoundingClientRect();
+      move(rect.left, rect.top);
     }
   });
 
@@ -150,8 +164,11 @@ export function enableNoteDragging(note: HTMLElement, cover: HTMLElement) {
     const direction = directions.get(event.key);
     if (!direction) return;
     event.preventDefault();
-    float();
+    touchInteraction = false;
+    float(!canHover.matches);
+    if (canHover.matches) pinToViewport();
+    const rect = note.getBoundingClientRect();
     const [dx, dy] = direction;
-    move(left + dx * 16, top + dy * 16);
+    move(rect.left + dx * 16, rect.top + dy * 16);
   });
 }
