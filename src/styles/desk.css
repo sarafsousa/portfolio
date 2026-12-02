@@ -612,7 +612,7 @@
     --bio-paper: #933b5b;
     --x: 18%;
     --y: 6.4cqw;
-    --w: 31%;
+    --w: 34%;
     --angle: -8deg;
     --dx: 4.2cqw;
     --dy: -0.9cqw;
@@ -685,7 +685,7 @@
     --sage: #6c847a;
     --x: 66.5%;
     --y: 70cqw;
-    --w: 16.8%;
+    --w: 19%;
     --angle: 13deg;
     --dx: -9cqw;
     --dy: -64.5cqw;
@@ -746,15 +746,15 @@
     z-index: 2;
     aspect-ratio: 0.82;
     overflow: hidden;
-    background: var(--rose);
+    background: transparent;
 }
 .rose-slip img {
     width: 100%;
     height: 100%;
     object-fit: cover;
-    filter: grayscale(1) contrast(1.08);
-    mix-blend-mode: multiply;
-    opacity: 0.72;
+    filter: none;
+    mix-blend-mode: normal;
+    opacity: 1;
 }
 .moving-desk .spread .piece:not(.spread-signature) {
     opacity: clamp(0, (var(--spread) - 0.035) * 3.5, 1);
@@ -776,7 +776,7 @@
 .about-flower {
     --x: 6%;
     --y: 17cqw;
-    --w: 11%;
+    --w: 14%;
     --angle: -9deg;
     --dx: 1cqw;
     --dy: 2cqw;

@@ -69,14 +69,14 @@ import '../styles/desk.css';
           <StitchedStar class={`piece about-star ${position}`} />
         ))}
         <div class="piece rose-slip" aria-hidden="true">
-          <img src={imagePath(photographs.flower)} width={photographs.flower.width} height={photographs.flower.height} loading="lazy" decoding="async" fetchpriority="low" alt="" />
+          <img src="/images/flor.png" width="338" height="382" loading="lazy" decoding="async" fetchpriority="low" alt="" />
         </div>
-        <article class="piece bio-sheet" aria-labelledby="about-title">
+        <article class="piece bio-sheet torn-paper" aria-labelledby="about-title">
           <h2 id="about-title" class="about-title"><img src="/images/about-me-ponto-cruz.svg" alt="About me" width="312" height="63" loading="lazy" decoding="async" /></h2>
           <div class="letter-body">{studio.about.map(paragraph => <p>{paragraph}</p>)}</div>
           <a class="letter-seal" href="#work">View selected work</a>
         </article>
-        <aside class="piece services-sheet" aria-label="Studio practice">
+        <aside class="piece services-sheet torn-paper" aria-label="Studio practice">
           <div class="service-fold">
             <h3>Design practice</h3>
             <ul>{studio.practice.map(item => <li>{item}</li>)}</ul>
