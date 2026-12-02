@@ -34,6 +34,12 @@ export function enableNoteDragging(note: HTMLElement, cover: HTMLElement) {
     move(rect.left, rect.top);
   }
 
+  function unfocusNote() {
+    const active = document.activeElement;
+    if (active instanceof HTMLElement && note.contains(active)) active.blur();
+    anchorToPage();
+  }
+
   function float() {
     if (note.hasAttribute("data-floating")) return;
     const rect = note.getBoundingClientRect();
@@ -56,6 +62,9 @@ export function enableNoteDragging(note: HTMLElement, cover: HTMLElement) {
   }
 
   note.addEventListener("pointerdown", pinToViewport, { capture: true });
+  note.addEventListener("pointerleave", (event) => {
+    if (event.pointerType === "mouse" && !drag) unfocusNote();
+  });
   note.addEventListener("focusin", pinToViewport);
   note.addEventListener("focusout", (event) => {
     if (!note.contains(event.relatedTarget as Node | null)) anchorToPage();
@@ -95,7 +104,12 @@ export function enableNoteDragging(note: HTMLElement, cover: HTMLElement) {
 
   for (const type of ["pointerup", "pointercancel", "lostpointercapture"] as const) {
     viewport.addEventListener(type, (event) => {
-      if (event.target === viewport && event.pointerId === drag?.id) endDrag();
+      if (event.target !== viewport || event.pointerId !== drag?.id) return;
+      endDrag();
+      const target = document.elementFromPoint(event.clientX, event.clientY);
+      if (event.pointerType === "touch" || type === "pointercancel" || !note.contains(target)) {
+        unfocusNote();
+      }
     });
   }
   window.addEventListener("blur", () => {

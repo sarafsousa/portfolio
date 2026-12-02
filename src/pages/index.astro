@@ -7,7 +7,7 @@ import { studio } from '../data/portfolio';
 import '../styles/collections.css';
 ---
 
-<Layout title={`${studio.name} - ${studio.discipline}`}>
+<Layout title={`${studio.name}`}>
   <script slot="head" is:inline>
     if (!matchMedia('(prefers-reduced-motion: reduce)').matches) document.documentElement.classList.add('moving-desk');
   </script>
