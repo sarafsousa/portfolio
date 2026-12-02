@@ -6,7 +6,7 @@ import '../styles/desk.css';
 ---
 
 <section id="home" class="folio" aria-label="The studio desk">
-  <h1 class="sr-only">{studio.name} — <span lang="pt">{studio.discipline}</span></h1>
+  <h1 class="sr-only">{studio.name} - <span lang="pt">{studio.discipline}</span></h1>
   <div id="about" class="about-marker" tabindex="-1" aria-label="About the studio"></div>
   <div class="desk-stage">
     <div class="artboard">
@@ -69,13 +69,13 @@ import '../styles/desk.css';
           <StitchedStar class={`piece about-star ${position}`} />
         ))}
         <div class="piece rose-slip" aria-hidden="true">
-          <img src={imagePath(photographs.flower)} width={photographs.flower.width} height={photographs.flower.height} alt="" />
+          <img src={imagePath(photographs.flower)} width={photographs.flower.width} height={photographs.flower.height} loading="lazy" decoding="async" fetchpriority="low" alt="" />
         </div>
         <article class="piece index-sheet">
           <div class="index-heading">From the studio pinboard</div>
           <div class="proof-grid">
             {gallery.map(photo => (
-              <figure><img src={imagePath(photo)} width={photo.width} height={photo.height} alt="" /><figcaption>{photo.title}</figcaption></figure>
+              <figure><img src={imagePath(photo)} width={photo.width} height={photo.height} loading="lazy" decoding="async" fetchpriority="low" alt="" /><figcaption>{photo.title}</figcaption></figure>
             ))}
           </div>
           <a class="index-link" href="#gallery">Open art gallery</a>

@@ -33,7 +33,7 @@ const artwork = '/images/selected-work';
 
   {selectedWork.map(project => (
     <template id={`work-board-${project.slug}`}>
-      <img class="work-board" src={`${artwork}/${project.slug}.svg`} alt={project.boardAlt} width="1264" height="776" decoding="async" />
+      <img class="work-board" src={`${artwork}/${project.slug}.svg`} alt={project.boardAlt} width="1264" height="776" fetchpriority="high" decoding="async" />
       <div class="sr-only">
         <ul>{project.metadata.map(line => <li>{line}</li>)}</ul>
         {project.description.map(paragraph => <p>{paragraph}</p>)}
@@ -47,11 +47,43 @@ const artwork = '/images/selected-work';
   const viewer = section.querySelector<HTMLDialogElement>('.selected-work-viewer')!;
   const title = viewer.querySelector<HTMLElement>('#work-project-title')!;
   const content = viewer.querySelector<HTMLElement>('.work-viewer-content')!;
+  const links = Array.from(section.querySelectorAll<HTMLAnchorElement>('[data-work]'));
+  const connection = (navigator as Navigator & {
+    connection?: { saveData?: boolean; effectiveType?: string };
+  }).connection;
+  const allowPrefetch = !connection?.saveData && !['2g', 'slow-2g'].includes(connection?.effectiveType ?? '');
+  const pendingBoards = new Map<string, Promise<void>>();
   let trigger: HTMLAnchorElement | undefined;
 
+  function warmBoard(url: string, priority: 'auto' | 'low') {
+    const pending = pendingBoards.get(url);
+    if (pending) return pending;
+
+    // Load through the image cache so the actual modal can reuse the request.
+    const image = new Image();
+    image.fetchPriority = priority;
+    image.src = url;
+    const loaded = image.decode().catch(() => { pendingBoards.delete(url); });
+    pendingBoards.set(url, loaded);
+    return loaded;
+  }
+
+  function warmInBackground(index = 0) {
+    const link = links[index];
+    if (!link) return;
+    const load = () => { void warmBoard(link.href, 'low').then(() => warmInBackground(index + 1)); };
+    if ('requestIdleCallback' in window) window.requestIdleCallback(load, { timeout: 1500 });
+    else setTimeout(load, 150);
+  }
+
   if (typeof viewer.showModal === 'function') {
-    for (const link of section.querySelectorAll<HTMLAnchorElement>('[data-work]')) {
+    for (const link of links) {
       link.setAttribute('aria-haspopup', 'dialog');
+      if (allowPrefetch) {
+        const warmOnIntent = () => { void warmBoard(link.href, 'auto'); };
+        link.addEventListener('pointerenter', warmOnIntent, { once: true });
+        link.addEventListener('focus', warmOnIntent, { once: true });
+      }
       link.addEventListener('click', event => {
         if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
         const template = document.getElementById(`work-board-${link.dataset.work}`) as HTMLTemplateElement;
@@ -74,6 +106,11 @@ const artwork = '/images/selected-work';
       content.replaceChildren();
       trigger?.focus({ preventScroll: true });
     });
+
+    if (allowPrefetch) {
+      if (document.readyState === 'complete') warmInBackground();
+      else window.addEventListener('load', () => warmInBackground(), { once: true });
+    }
   }
 </script>
 
