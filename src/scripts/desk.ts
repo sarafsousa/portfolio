@@ -12,16 +12,16 @@ enableNoteDragging(cover.querySelector<HTMLElement>(".desktop-note")!, cover);
 const reduced = matchMedia("(prefers-reduced-motion: reduce)");
 const finePointer = matchMedia("(hover: hover) and (pointer: fine)");
 const touchDesk = matchMedia("(hover: none) and (pointer: coarse)");
-const nativeScrollAnimation =
-  CSS.supports("animation-timeline: scroll(root block)") &&
-  CSS.supports("animation-range: 0px 1px");
 
 const clamp = (value: number) => Math.min(1, Math.max(0, value));
 const ease = (value: number) => value * value * (3 - 2 * value);
 let origin = 0;
 let travel = 1;
+let coverTravel = 0;
 let progress = -1;
 let frame = 0;
+let lastLift = -1;
+let lastReveal = -1;
 
 function draw() {
   frame = 0;
@@ -36,13 +36,18 @@ function draw() {
   if (cover.inert !== coverLocked) cover.inert = coverLocked;
 
   if (touchDesk.matches) {
-    if (nativeScrollAnimation) return;
-    // Older touch browsers move the same layers with direct style updates.
+    // Two transforms and one fade keep the scroll work independent of the number of papers.
     const lift = ease(clamp(next / 0.92));
     const reveal = ease(clamp((next - 0.08) / 0.7));
-    cover.style.transform = `translateY(calc(-${lift * 100}% - ${lift * 18}svh))`;
-    papers.style.transform = `translateY(${(1 - reveal) * 2.5}rem)`;
-    papers.style.opacity = String(reveal);
+    if (lift !== lastLift) {
+      cover.style.transform = `translate3d(0, ${-lift * coverTravel}px, 0)`;
+      lastLift = lift;
+    }
+    if (reveal !== lastReveal) {
+      papers.style.transform = `translate3d(0, ${(1 - reveal) * 2.5}rem, 0)`;
+      papers.style.opacity = String(reveal);
+      lastReveal = reveal;
+    }
     return;
   }
 
@@ -65,6 +70,10 @@ function measure() {
   const stickyTop = parseFloat(getComputedStyle(stage).top);
   origin = folio.getBoundingClientRect().top + window.scrollY - stickyTop;
   travel = Math.max(1, about.offsetTop);
+  if (touchDesk.matches) {
+    coverTravel = (stage.offsetHeight + cover.offsetHeight) / 2 + 16;
+    lastLift = lastReveal = -1;
+  }
   progress = -1;
   draw();
 }

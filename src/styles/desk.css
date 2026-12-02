@@ -800,7 +800,6 @@
         position: absolute;
         inset: 0;
         display: block;
-        opacity: 0;
         will-change: transform, opacity;
     }
     .moving-desk .artboard .piece {
@@ -817,27 +816,6 @@
         --t: 1;
         opacity: 1;
     }
-
-    @supports (animation-timeline: scroll(root block)) and (animation-range: 0px 1px) {
-        .moving-desk .front-layer {
-            animation: touch-cover-lift ease-in-out both;
-            animation-timeline: scroll(root block);
-            animation-range: 0px calc(var(--travel) * 0.92);
-        }
-        .moving-desk .spread {
-            animation: touch-about-reveal ease-in-out both;
-            animation-timeline: scroll(root block);
-            animation-range: calc(var(--travel) * 0.08) calc(var(--travel) * 0.78);
-        }
-    }
-}
-@keyframes touch-cover-lift {
-    from { transform: translateY(0); }
-    to { transform: translateY(calc(-100% - 18svh)); }
-}
-@keyframes touch-about-reveal {
-    from { transform: translateY(2.5rem); opacity: 0; }
-    to { transform: translateY(0); opacity: 1; }
 }
 .about-flower {
     --x: 6%;
