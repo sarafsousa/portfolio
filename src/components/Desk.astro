@@ -6,7 +6,7 @@ import '../styles/desk.css';
 ---
 
 <section id="home" class="folio" aria-label="The studio desk">
-  <h1 class="sr-only">{studio.name} - <span lang="pt">{studio.discipline}</span></h1>
+  <h1 class="sr-only">{studio.name}</h1>
   <div id="about" class="about-marker" tabindex="-1" aria-label="About the studio"></div>
   <div class="desk-stage">
     <div class="artboard">
@@ -39,7 +39,6 @@ import '../styles/desk.css';
           <div class="torn-paper title-stock" aria-hidden="true"></div>
           <span class="art-stitch stitched-name" style={deskArt.name} aria-hidden="true"></span>
           <span class="art-stitch stitched-fawn" style={deskArt.standingFawn} aria-hidden="true"></span>
-          <p class="hero-discipline" lang="pt">{studio.discipline}</p>
           <StitchedStar class="title-star" />
         </div>
         <span class="piece art-stitch sprig sprig-left" style={deskArt.flower} aria-hidden="true"></span>

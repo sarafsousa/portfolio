@@ -1,10 +1,8 @@
 // Replace the sample copy and stock photographs here when the studio work is ready.
 const name = 'Sara Sousa';
-const discipline = 'Design de Comunicação';
 
 export const studio = {
   name,
-  discipline,
   designer: 'Sara',
   email: '',
   intro: 'Communication Designer focused on visual storytelling, digital experiences and visual identities.',
