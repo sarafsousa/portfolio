@@ -451,6 +451,9 @@
     max-height: calc(100dvh - 16px);
     transform: none;
 }
+.desktop-note[data-floating][data-page-anchored] {
+    position: absolute;
+}
 .desktop-note[data-floating] .note-body {
     overflow: auto;
 }

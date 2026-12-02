@@ -19,6 +19,21 @@ export function enableNoteDragging(note: HTMLElement, cover: HTMLElement) {
     note.style.top = `${top}px`;
   }
 
+  function anchorToPage() {
+    if (drag || !note.hasAttribute("data-floating") || note.hasAttribute("data-page-anchored")) return;
+    const rect = note.getBoundingClientRect();
+    note.dataset.pageAnchored = "";
+    note.style.left = `${rect.left + window.scrollX}px`;
+    note.style.top = `${rect.top + window.scrollY}px`;
+  }
+
+  function pinToViewport() {
+    if (!note.hasAttribute("data-page-anchored")) return;
+    const rect = note.getBoundingClientRect();
+    delete note.dataset.pageAnchored;
+    move(rect.left, rect.top);
+  }
+
   function float() {
     if (note.hasAttribute("data-floating")) return;
     const rect = note.getBoundingClientRect();
@@ -37,7 +52,17 @@ export function enableNoteDragging(note: HTMLElement, cover: HTMLElement) {
     drag = null;
     delete note.dataset.dragging;
     if (viewport.hasPointerCapture(id)) viewport.releasePointerCapture(id);
+    if (!note.contains(document.activeElement)) anchorToPage();
   }
+
+  note.addEventListener("pointerdown", pinToViewport, { capture: true });
+  note.addEventListener("focusin", pinToViewport);
+  note.addEventListener("focusout", (event) => {
+    if (!note.contains(event.relatedTarget as Node | null)) anchorToPage();
+  });
+  document.addEventListener("pointerdown", (event) => {
+    if (!note.contains(event.target as Node)) anchorToPage();
+  }, { capture: true });
 
   bar.addEventListener("pointerdown", (event) => {
     if (
@@ -73,9 +98,18 @@ export function enableNoteDragging(note: HTMLElement, cover: HTMLElement) {
       if (event.target === viewport && event.pointerId === drag?.id) endDrag();
     });
   }
-  window.addEventListener("blur", endDrag);
+  window.addEventListener("blur", () => {
+    endDrag();
+    anchorToPage();
+  });
   window.addEventListener("resize", () => {
-    if (note.hasAttribute("data-floating")) move(left, top);
+    if (note.hasAttribute("data-page-anchored")) {
+      const rect = note.getBoundingClientRect();
+      const x = Math.max(edge, Math.min(rect.left, viewport.clientWidth - note.offsetWidth - edge));
+      note.style.left = `${x + window.scrollX}px`;
+    } else if (note.hasAttribute("data-floating")) {
+      move(left, top);
+    }
   });
 
   const directions = new Map([
@@ -89,6 +123,7 @@ export function enableNoteDragging(note: HTMLElement, cover: HTMLElement) {
       event.preventDefault();
       endDrag();
       delete note.dataset.floating;
+      delete note.dataset.pageAnchored;
       note.style.removeProperty("left");
       note.style.removeProperty("top");
       note.style.removeProperty("--note-unit");
