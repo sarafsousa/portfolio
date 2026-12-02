@@ -2,7 +2,7 @@ export const selectedWork = [
   {
     slug: 'branding',
     category: 'Branding',
-    title: 'Jomil – Branding',
+    title: 'Jomil - Branding',
     metadata: [
       'Visual Identity · Graphic Design',
       'Academic Project · Fictional Brand Concept · May 2026',
