@@ -421,6 +421,7 @@
 }
 
 .desktop-note {
+    --note-unit: 1cqw;
     --x: 6.6%;
     --y: 36.3cqw;
     --w: 23%;
@@ -431,15 +432,39 @@
     z-index: 8;
     display: flex;
     flex-direction: column;
-    min-height: 10.8cqw;
+    min-height: calc(10.8 * var(--note-unit));
     border: 1px solid color-mix(in srgb, var(--berry), var(--taupe) 40%);
     background-color: var(--paper);
     box-shadow:
         1px 1px 0 var(--paper),
         3px 3px 0 #fff5,
-        0.14cqw 0.2cqw 0.49cqw #74474b38;
+        calc(0.14 * var(--note-unit)) calc(0.2 * var(--note-unit))
+        calc(0.49 * var(--note-unit)) #74474b38;
     color: var(--berry);
     text-decoration: none;
+}
+.desktop-note[data-floating] {
+    position: fixed;
+    z-index: 50;
+    width: var(--floating-note-width);
+    max-width: calc(100% - 16px);
+    max-height: calc(100dvh - 16px);
+    transform: none;
+}
+.desktop-note[data-floating] .note-body {
+    overflow: auto;
+}
+.note-bar[data-drag-handle] {
+    cursor: grab;
+    touch-action: none;
+    user-select: none;
+}
+.desktop-note[data-dragging] .note-bar {
+    cursor: grabbing;
+}
+.note-bar[data-drag-handle]:focus-visible {
+    outline: 2px solid var(--berry);
+    outline-offset: -2px;
 }
 .note-bar {
     display: flex;
@@ -450,7 +475,7 @@
     border-bottom: 1px solid color-mix(in srgb, var(--berry) 62%, var(--blush));
     box-shadow: inset 1px 1px var(--blush);
     color: var(--ink);
-    font: 500 clamp(0.75rem, 1.13cqw, 1.06rem)/1.25 var(--mono);
+    font: 500 clamp(0.75rem, calc(1.13 * var(--note-unit)), 1.06rem)/1.25 var(--mono);
 }
 .note-file {
     width: 0.76em;
@@ -463,6 +488,9 @@
     display: flex;
     gap: 0.18em;
     margin-left: auto;
+}
+.note-bar[data-drag-handle] .note-controls {
+    cursor: default;
 }
 .note-control {
     display: grid;
@@ -512,7 +540,7 @@
     flex: 1;
     padding: 0.8em 0.85em;
     font:
-        400 clamp(0.9rem, 1.25cqw, 1.25rem)/1.4 Alata,
+        400 clamp(0.9rem, calc(1.25 * var(--note-unit)), 1.25rem)/1.4 Alata,
         var(--sans);
     text-wrap: balance;
     background-color: var(--paper);
@@ -1150,7 +1178,7 @@
     .desktop-note {
         --y: 33.5cqw;
         --w: 32%;
-        min-height: 10cqw;
+        min-height: calc(10 * var(--note-unit));
     }
     .note-bar {
         font-size: 0.7rem;

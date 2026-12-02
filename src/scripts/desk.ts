@@ -1,3 +1,5 @@
+import { enableNoteDragging } from "./draggable-note";
+
 export {};
 
 const folio = document.querySelector<HTMLElement>(".folio")!;
@@ -6,6 +8,7 @@ const board = folio.querySelector<HTMLElement>(".artboard")!;
 const about = folio.querySelector<HTMLElement>(".about-marker")!;
 const papers = folio.querySelector<HTMLElement>(".spread")!;
 const cover = folio.querySelector<HTMLElement>(".front-layer")!;
+enableNoteDragging(cover.querySelector<HTMLElement>(".desktop-note")!, cover);
 const reduced = matchMedia("(prefers-reduced-motion: reduce)");
 const finePointer = matchMedia("(hover: hover) and (pointer: fine)");
 
