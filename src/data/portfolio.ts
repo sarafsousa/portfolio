@@ -9,8 +9,9 @@ export const studio = {
   email: '',
   intro: 'Communication Designer focused on visual storytelling, digital experiences and visual identities.',
   about: [
-    'I’m Sara Sousa. I work in communication design and love expressive type, old printed matter and unexpected colours.',
-    'My ideas tend to start on paper. A photograph, a scribbled word, a scrap of colour. From there, I build visual identities and editorial pieces with a character of their own.',
+    "Hi! I'm Sara, a Communication Designer based in Lisbon, passionate about creating, experimenting and bringing ideas to life through design.",
+    'Beyond graphic design, I enjoy all things arts and crafts, DIY projects and discovering new creative techniques.',
+    "I'm always eager to learn, explore new ideas and develop my skills, approaching every project with curiosity, creativity and a personal touch.",
   ],
   practice: ['Visual identities', 'Editorial design', 'Art direction'],
   materials: ['Typography', 'Photography', 'Print & collage'],

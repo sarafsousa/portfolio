@@ -608,6 +608,7 @@
     margin-top: 3%;
 }
 .bio-sheet {
+    --bio-paper: #933b5b;
     --x: 32.2%;
     --y: 9.1cqw;
     --w: 29%;
@@ -625,10 +626,11 @@
     padding: 1.6% 0 1.1%;
     background: linear-gradient(
         115deg,
-        var(--paper),
-        color-mix(in srgb, var(--blush), var(--cream) 42%) 85%,
-        var(--paper)
+        color-mix(in srgb, var(--bio-paper), white 12%),
+        var(--bio-paper) 85%,
+        color-mix(in srgb, var(--bio-paper), white 8%)
     );
+    color: #e6daca;
     box-shadow: 0 0.13cqw 0.23cqw #3b455634;
 }
 .bio-sheet h2 {
@@ -644,8 +646,8 @@
 .letter-body {
     padding: 0 8.5%;
     display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 6.5%;
+    grid-template-columns: 1fr;
+    gap: 0.6em;
     font-size: clamp(0.74rem, 4.05cqw, 1.12rem);
     line-height: 1.28;
     letter-spacing: -0.035em;
@@ -656,10 +658,10 @@
     max-width: 52%;
     text-align: center;
     padding: 4% 6%;
-    border: 3px double var(--berry);
-    outline: 1px dotted var(--berry);
+    border: 3px double #e6daca;
+    outline: 1px dotted #e6daca;
     outline-offset: 2px;
-    color: var(--berry);
+    color: #aabaae;
     font-size: 3.8cqw;
     font-weight: 750;
     text-decoration: none;
@@ -669,6 +671,7 @@
     background: var(--blush);
 }
 .services-sheet {
+    --sage: #6c847a;
     --x: 77.4%;
     --y: 70cqw;
     --w: 16.8%;
