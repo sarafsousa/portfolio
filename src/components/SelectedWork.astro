@@ -7,13 +7,13 @@ const artwork = '/images/selected-work';
 
 <section class="selected-work" id="work" aria-labelledby="work-title">
   <h2 id="work-title" class="selected-work-heading">
-    <img src={`${artwork}/stitched-heading.webp`} alt="Selected Work" width="717" height="95" loading="lazy" decoding="async" />
+    <img src={`${artwork}/stitched-heading.svg`} alt="Selected Work" width="717" height="95" loading="lazy" decoding="async" />
   </h2>
   <ul class="selected-work-grid" role="list">
     {selectedWork.map(project => (
       <li class="work-tile">
-        <a class="work-polaroid" href={`${artwork}/${project.slug}.webp`} data-work={project.slug} data-title={project.title}>
-          <img src={`${artwork}/${project.slug}-cover.webp`} alt="" width="342" height="354" loading="lazy" decoding="async" />
+        <a class="work-polaroid" href={`${artwork}/${project.slug}.svg`} data-work={project.slug} data-title={project.title}>
+          <img src={`${artwork}/${project.slug}-cover.svg`} alt="" width="342" height="354" loading="lazy" decoding="async" />
           <span>{project.category}</span>
         </a>
       </li>
@@ -33,7 +33,7 @@ const artwork = '/images/selected-work';
 
   {selectedWork.map(project => (
     <template id={`work-board-${project.slug}`}>
-      <img class="work-board" src={`${artwork}/${project.slug}.webp`} alt={project.boardAlt} width="1264" height="776" decoding="async" />
+      <img class="work-board" src={`${artwork}/${project.slug}.svg`} alt={project.boardAlt} width="1264" height="776" decoding="async" />
       <div class="sr-only">
         <ul>{project.metadata.map(line => <li>{line}</li>)}</ul>
         {project.description.map(paragraph => <p>{paragraph}</p>)}
