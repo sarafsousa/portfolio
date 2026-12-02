@@ -1,5 +1,5 @@
 ---
-import { gallery, imagePath, photographs, studio } from '../data/portfolio';
+import { pinboard, imagePath, photographs, studio } from '../data/portfolio';
 import { deskArt } from '../data/desk-art';
 import StitchedStar from './StitchedStar.astro';
 import '../styles/desk.css';
@@ -60,7 +60,6 @@ import '../styles/desk.css';
           </span>
           <a class="note-body" href="#about">{studio.intro}</a>
         </div>
-        <a class="piece unpack-cue" href="#about"><StitchedStar /> Scroll to unpack</a>
       </div>
 
       <div class="spread">
@@ -74,11 +73,10 @@ import '../styles/desk.css';
         <article class="piece index-sheet">
           <div class="index-heading">From the studio pinboard</div>
           <div class="proof-grid">
-            {gallery.map(photo => (
+            {pinboard.map(photo => (
               <figure><img src={imagePath(photo)} width={photo.width} height={photo.height} loading="lazy" decoding="async" fetchpriority="low" alt="" /><figcaption>{photo.title}</figcaption></figure>
             ))}
           </div>
-          <a class="index-link" href="#gallery">Open art gallery</a>
         </article>
         <article class="piece bio-sheet" aria-labelledby="about-title">
           <h2 id="about-title" class="script">Inside my<br /><span>studio</span></h2>

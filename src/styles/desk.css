@@ -531,44 +531,6 @@
     outline-offset: -3px;
 }
 
-.unpack-cue {
-    --x: 39.4%;
-    --y: 43.8cqw;
-    --w: 24.5%;
-    --angle: 0.65deg;
-    --turn: 3deg;
-    z-index: 8;
-    min-height: 5.2cqw;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    gap: 0.65em;
-    padding: 0.95em 0.65em;
-    color: var(--berry);
-    font: 600 clamp(0.75rem, 1.14cqw, 1rem)/1.25 var(--mono);
-    text-align: center;
-    text-decoration: none;
-    text-transform: uppercase;
-    letter-spacing: 0.04em;
-}
-.unpack-cue::before {
-    content: "";
-    position: absolute;
-    inset: 0;
-    z-index: -1;
-    mask: url("/images/torn-paper-edges.png") center / 100% 100% no-repeat;
-    background:
-        var(--fibres) center / 220px,
-        var(--paper);
-    background-blend-mode: soft-light;
-}
-.unpack-cue .stitched-star {
-    width: 0.92em;
-}
-.unpack-cue:hover {
-    text-decoration: underline;
-    text-underline-offset: 0.28em;
-}
 
 /* The papers rearrange into the About spread after the cover lifts. */
 .index-sheet,
@@ -579,7 +541,6 @@
 }
 .index-heading,
 .service-fold,
-.index-link,
 .letter-seal {
     font-family: var(--label);
     text-transform: uppercase;
@@ -645,14 +606,6 @@
         italic 4.35cqw/1.2 Georgia,
         serif;
     margin-top: 3%;
-}
-.index-link {
-    align-self: center;
-    padding: 3% 2% 1%;
-    font-size: 3.85cqw;
-    letter-spacing: 0.015em;
-    font-weight: 700;
-    text-underline-offset: 0.18em;
 }
 .bio-sheet {
     --x: 32.2%;
@@ -1024,12 +977,6 @@
     .note-body {
         padding: 0.7em 0.65em;
     }
-    .unpack-cue {
-        --x: 35%;
-        --y: 131cqw;
-        --w: 53%;
-        min-height: 10.4cqw;
-    }
 
     .index-sheet {
         --x: 35%;
@@ -1163,11 +1110,6 @@
     .desktop-note {
         --w: 70%;
     }
-    .unpack-cue {
-        --x: 29%;
-        --y: 141.5cqw;
-        --w: 62%;
-    }
     .about-marker {
         top: min(153vw, var(--stage-h));
     }
@@ -1191,9 +1133,5 @@
         --x: 1%;
         --y: 25.5cqw;
         --w: 37.5%;
-    }
-    .unpack-cue {
-        --y: 43cqw;
-        --w: 35%;
     }
 }
