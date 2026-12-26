@@ -76,12 +76,11 @@ import '../styles/desk.css';
         </article>
         <aside class="piece services-sheet torn-paper" aria-label="Studio practice">
           <div class="service-fold">
-            <h3>Design practice</h3>
             <ul>{studio.practice.map(item => <li>{item}</li>)}</ul>
           </div>
           <div class="service-fold">
-            <h3>Studio tools</h3>
-            <ul>{studio.materials.map(item => <li>{item}</li>)}</ul>
+            <img class="studio-tools" src="/images/tech.svg" width="211" height="128"
+              alt="Adobe Illustrator, InDesign, Photoshop, Figma and Procreate" />
           </div>
         </aside>
       </div>

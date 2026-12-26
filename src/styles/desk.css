@@ -568,7 +568,6 @@
     container-type: inline-size;
 }
 .index-heading,
-.service-fold,
 .letter-seal {
     font-family: var(--label);
     text-transform: uppercase;
@@ -732,7 +731,7 @@
     display: flex;
     flex-direction: column;
     align-items: center;
-    justify-content: space-between;
+    justify-content: center;
     padding: 11% 7%;
     background: linear-gradient(
         136deg,
@@ -740,7 +739,6 @@
         var(--sage)
     );
     text-align: center;
-    letter-spacing: -0.045em;
 }
 .service-fold + .service-fold {
     border-top: 1px solid var(--taupe);
@@ -751,18 +749,16 @@
         var(--sage)
     );
 }
-.service-fold h3 {
-    font-size: 7.1cqw;
-    line-height: 1;
-    font-weight: 800;
-}
 .service-fold ul {
     list-style: none;
     margin: 0;
     padding: 0;
-    font-weight: 550;
-    font-size: 6.55cqw;
-    line-height: 1.1;
+    color: #fff;
+    font: 400 7.5cqw/1.85 var(--script);
+}
+.studio-tools {
+    width: 92%;
+    height: auto;
 }
 .rose-slip {
     --x: 86.3%;
@@ -1138,13 +1134,10 @@
     }
     :root:not(.moving-desk) .services-sheet {
         flex-direction: row;
-        aspect-ratio: 2.4;
+        aspect-ratio: auto;
     }
     :root:not(.moving-desk) .service-fold {
         padding: 5% 2%;
-    }
-    :root:not(.moving-desk) .service-fold h3 {
-        font-size: 4cqw;
     }
     :root:not(.moving-desk) .service-fold ul {
         font-size: 3.8cqw;
@@ -1183,21 +1176,30 @@
         --w: 88%;
         --turn: -13deg;
         flex-direction: row;
-        aspect-ratio: 4.4;
+        aspect-ratio: auto;
     }
     .moving-desk .service-fold {
-        padding: 2% 3%;
+        padding: 3% 3.5%;
         gap: 0.4rem;
     }
     .moving-desk .service-fold + .service-fold {
         border-top: 0;
         border-left: 1px solid var(--taupe);
     }
-    .moving-desk .service-fold h3 {
-        font-size: clamp(0.75rem, 4cqw, 0.95rem);
-    }
     .moving-desk .service-fold ul {
-        font-size: clamp(0.72rem, 3.8cqw, 0.875rem);
+        font-size: clamp(0.72rem, 4cqw, 0.95rem);
+        line-height: 1.55;
+    }
+}
+@media (max-width: 760px) and (orientation: portrait) and (max-height: 620px) {
+    .moving-desk .bio-sheet {
+        --w: 76%;
+        padding-block: 2cqw;
+        gap: 1.5cqw;
+    }
+    .moving-desk .letter-body {
+        font-size: .79rem;
+        gap: .4em;
     }
 }
 @media (max-width: 350px) and (orientation: portrait) {
