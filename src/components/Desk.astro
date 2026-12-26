@@ -66,9 +66,9 @@ import '../styles/desk.css';
         {['about-star-left', 'about-star-left-small', 'about-star-right', 'about-star-right-small'].map(position => (
           <StitchedStar class={`piece about-star ${position}`} />
         ))}
-        <div class="piece rose-slip" aria-hidden="true">
+        <!-- <div class="piece rose-slip" aria-hidden="true">
           <img src="/images/flor.png" width="338" height="382" loading="lazy" decoding="async" fetchpriority="low" alt="" />
-        </div>
+        </div> -->
         <article class="piece bio-sheet torn-paper" aria-labelledby="about-title">
           <h2 id="about-title" class="about-title"><img src="/images/about-me-ponto-cruz.svg" alt="About me" width="312" height="63" loading="lazy" decoding="async" /></h2>
           <div class="letter-body">{studio.about.map(paragraph => <p>{paragraph}</p>)}</div>
