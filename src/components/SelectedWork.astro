@@ -13,7 +13,7 @@ const artwork = '/images/selected-work';
     {selectedWork.map(project => (
       <li class="work-tile">
         <a class="work-polaroid" href={`${artwork}/${project.slug}.svg`} data-work={project.slug} data-title={project.title}>
-          <img src={`${artwork}/${project.slug}-cover.svg`} alt="" width="342" height="354" loading="lazy" decoding="async" />
+          <img src={project.slug === 'creative-practice' ? '/images/flor.png' : `${artwork}/${project.slug}-cover.svg`} alt="" width="342" height="354" loading="lazy" decoding="async" />
           <span>{project.category}</span>
         </a>
       </li>
@@ -145,6 +145,7 @@ const artwork = '/images/selected-work';
     transition: transform .24s ease, box-shadow .24s ease;
   }
   .work-polaroid img { width: 100%; height: auto; }
+  .work-polaroid[data-work="creative-practice"] img { aspect-ratio: 342 / 354; object-fit: cover; }
   .work-polaroid span {
     display: grid;
     place-items: center;
