@@ -5,24 +5,44 @@ export function enableNoteDragging(note: HTMLElement, cover: HTMLElement) {
   const edge = 8;
   let viewportWidth = viewport.clientWidth;
   let touchInteraction = false;
-  let drag: { id: number; x: number; y: number; left: number; top: number } | null = null;
+  let drag: {
+    id: number;
+    x: number;
+    y: number;
+    left: number;
+    top: number;
+  } | null = null;
 
   bar.dataset.dragHandle = "";
   bar.tabIndex = 0;
   bar.setAttribute("role", "group");
   bar.setAttribute("aria-label", "Move about me.txt");
-  bar.setAttribute("aria-description", "Use the arrow keys to move the window. Press Escape to return it to the desk.");
+  bar.setAttribute(
+    "aria-description",
+    "Use the arrow keys to move the window. Press Escape to return it to the desk.",
+  );
 
   function move(x: number, y: number) {
-    const left = Math.max(edge, Math.min(x, viewport.clientWidth - note.offsetWidth - edge));
-    const top = Math.max(edge, Math.min(y, viewport.clientHeight - note.offsetHeight - edge));
+    const left = Math.max(
+      edge,
+      Math.min(x, viewport.clientWidth - note.offsetWidth - edge),
+    );
+    const top = Math.max(
+      edge,
+      Math.min(y, viewport.clientHeight - note.offsetHeight - edge),
+    );
     const anchored = note.hasAttribute("data-page-anchored");
     note.style.left = `${left + (anchored ? window.scrollX : 0)}px`;
     note.style.top = `${top + (anchored ? window.scrollY : 0)}px`;
   }
 
   function anchorToPage() {
-    if (drag || !note.hasAttribute("data-floating") || note.hasAttribute("data-page-anchored")) return;
+    if (
+      drag ||
+      !note.hasAttribute("data-floating") ||
+      note.hasAttribute("data-page-anchored")
+    )
+      return;
     const rect = note.getBoundingClientRect();
     note.dataset.pageAnchored = "";
     note.style.left = `${rect.left + window.scrollX}px`;
@@ -64,11 +84,15 @@ export function enableNoteDragging(note: HTMLElement, cover: HTMLElement) {
     if (!note.contains(document.activeElement)) anchorToPage();
   }
 
-  note.addEventListener("pointerdown", (event) => {
-    touchInteraction = event.pointerType === "touch";
-    if (touchInteraction) anchorToPage();
-    else pinToViewport();
-  }, { capture: true });
+  note.addEventListener(
+    "pointerdown",
+    (event) => {
+      touchInteraction = event.pointerType === "touch";
+      if (touchInteraction) anchorToPage();
+      else pinToViewport();
+    },
+    { capture: true },
+  );
   note.addEventListener("pointerleave", (event) => {
     if (event.pointerType === "mouse" && !drag) unfocusNote();
   });
@@ -78,15 +102,22 @@ export function enableNoteDragging(note: HTMLElement, cover: HTMLElement) {
   note.addEventListener("focusout", (event) => {
     if (!note.contains(event.relatedTarget as Node | null)) anchorToPage();
   });
-  document.addEventListener("pointerdown", (event) => {
-    if (!note.contains(event.target as Node)) anchorToPage();
-  }, { capture: true });
+  document.addEventListener(
+    "pointerdown",
+    (event) => {
+      if (!note.contains(event.target as Node)) anchorToPage();
+    },
+    { capture: true },
+  );
 
   bar.addEventListener("pointerdown", (event) => {
     if (
-      drag || !event.isPrimary || event.button !== 0 ||
+      drag ||
+      !event.isPrimary ||
+      event.button !== 0 ||
       (event.target as Element).closest(".note-controls")
-    ) return;
+    )
+      return;
 
     const rect = note.getBoundingClientRect();
     drag = {
@@ -112,12 +143,20 @@ export function enableNoteDragging(note: HTMLElement, cover: HTMLElement) {
     move(drag.left + dx, drag.top + dy);
   });
 
-  for (const type of ["pointerup", "pointercancel", "lostpointercapture"] as const) {
+  for (const type of [
+    "pointerup",
+    "pointercancel",
+    "lostpointercapture",
+  ] as const) {
     viewport.addEventListener(type, (event) => {
       if (event.target !== viewport || event.pointerId !== drag?.id) return;
       endDrag();
       const target = document.elementFromPoint(event.clientX, event.clientY);
-      if (event.pointerType === "touch" || type === "pointercancel" || !note.contains(target)) {
+      if (
+        event.pointerType === "touch" ||
+        type === "pointercancel" ||
+        !note.contains(target)
+      ) {
         unfocusNote();
       }
     });
@@ -132,7 +171,10 @@ export function enableNoteDragging(note: HTMLElement, cover: HTMLElement) {
     if (note.hasAttribute("data-page-anchored")) {
       if (!widthChanged) return;
       const rect = note.getBoundingClientRect();
-      const x = Math.max(edge, Math.min(rect.left, viewport.clientWidth - note.offsetWidth - edge));
+      const x = Math.max(
+        edge,
+        Math.min(rect.left, viewport.clientWidth - note.offsetWidth - edge),
+      );
       note.style.left = `${x + window.scrollX}px`;
     } else if (note.hasAttribute("data-floating")) {
       const rect = note.getBoundingClientRect();

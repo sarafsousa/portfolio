@@ -1,563 +1,562 @@
 .folio {
-    --travel: max(420px, 90svh);
-    --board-width: min(100%, calc(var(--stage-h) * 1.93));
-    --board-ratio: 100 / 51.8;
-    --lift: 0;
-    --spread: 0;
-    --arc: 0;
-    --pointer: 0;
-    position: relative;
-    isolation: isolate;
+  --travel: max(420px, 90svh);
+  --board-width: min(100%, calc(var(--stage-h) * 1.93));
+  --board-ratio: 100 / 51.8;
+  --lift: 0;
+  --spread: 0;
+  --arc: 0;
+  --pointer: 0;
+  position: relative;
+  isolation: isolate;
 }
 .artboard {
-    position: relative;
-    margin-inline: auto;
+  position: relative;
+  margin-inline: auto;
 }
 .front-layer {
-    position: relative;
-    width: var(--board-width);
-    aspect-ratio: var(--board-ratio);
-    margin-inline: auto;
-    container-type: inline-size;
-    isolation: isolate;
+  position: relative;
+  width: var(--board-width);
+  aspect-ratio: var(--board-ratio);
+  margin-inline: auto;
+  container-type: inline-size;
+  isolation: isolate;
 }
 .piece {
-    --dx: 0cqw;
-    --dy: 0cqw;
-    --turn: 0deg;
-    --angle: 0deg;
-    --parallax: 0deg;
-    --bow: 0cqw;
-    --t: var(--spread);
-    position: absolute;
-    left: var(--x);
-    top: var(--y);
-    width: var(--w);
-    transform: translate3d(
-            calc(var(--dx) * var(--t)),
-            calc(var(--dy) * var(--t) + var(--bow) * var(--arc)),
-            0
-        )
-        rotate(
-            calc(
-                var(--angle) + var(--turn) * var(--t) + var(--parallax) *
-                    var(--pointer)
-            )
-        );
+  --dx: 0cqw;
+  --dy: 0cqw;
+  --turn: 0deg;
+  --angle: 0deg;
+  --parallax: 0deg;
+  --bow: 0cqw;
+  --t: var(--spread);
+  position: absolute;
+  left: var(--x);
+  top: var(--y);
+  width: var(--w);
+  transform: translate3d(
+      calc(var(--dx) * var(--t)),
+      calc(var(--dy) * var(--t) + var(--bow) * var(--arc)),
+      0
+    )
+    rotate(
+      calc(
+        var(--angle) + var(--turn) * var(--t) + var(--parallax) * var(--pointer)
+      )
+    );
 }
 :where(.front-layer) > .piece {
-    --t: var(--lift);
-    --dy: calc(-61cqw - 12svh);
+  --t: var(--lift);
+  --dy: calc(-61cqw - 12svh);
 }
 .about-marker {
-    position: absolute;
-    top: min(51vw, var(--stage-h));
-    width: 1px;
-    height: 1px;
-    pointer-events: none;
+  position: absolute;
+  top: min(51vw, var(--stage-h));
+  width: 1px;
+  height: 1px;
+  pointer-events: none;
 }
 .about-marker:focus {
-    outline: none;
+  outline: none;
 }
 .moving-desk .folio {
-    height: calc(var(--stage-h) + var(--travel) + 12svh);
+  height: calc(var(--stage-h) + var(--travel) + 12svh);
 }
 .moving-desk .desk-stage {
-    position: sticky;
-    top: var(--nav-h);
-    height: var(--stage-h);
-    display: grid;
-    place-items: center;
-    overflow: clip;
+  position: sticky;
+  top: var(--nav-h);
+  height: var(--stage-h);
+  display: grid;
+  place-items: center;
+  overflow: clip;
 }
 .moving-desk .artboard {
-    width: var(--board-width);
-    aspect-ratio: var(--board-ratio);
-    container-type: inline-size;
-    isolation: isolate;
+  width: var(--board-width);
+  aspect-ratio: var(--board-ratio);
+  container-type: inline-size;
+  isolation: isolate;
 }
 .moving-desk .front-layer {
-    position: absolute;
-    inset: 0;
-    width: 100%;
-    z-index: 10;
-    pointer-events: none;
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  z-index: 10;
+  pointer-events: none;
 }
 .moving-desk .front-layer :is(a, .desktop-note) {
-    pointer-events: auto;
+  pointer-events: auto;
 }
 .moving-desk .spread {
-    display: contents;
+  display: contents;
 }
 .moving-desk .about-marker {
-    top: var(--travel);
+  top: var(--travel);
 }
 
 .torn-paper {
-    mask: url("/images/torn-paper-edges.png") center / 100% 100% no-repeat;
+  mask: url("/images/torn-paper-edges.png") center / 100% 100% no-repeat;
 }
 .torn-paper,
 .fawn-fabric,
 .fawn-print,
 .note-body,
 .stamp-print {
-    background-image: var(--fibres);
-    background-size: var(--paper-scale, 280px);
-    background-blend-mode: soft-light;
+  background-image: var(--fibres);
+  background-size: var(--paper-scale, 280px);
+  background-blend-mode: soft-light;
 }
 
 .front-layer > .backing-folder {
-    --x: 6%;
-    --y: 3cqw;
-    --w: 86%;
-    --angle: 5deg;
-    --turn: 2deg;
-    --dy: calc(-55cqw - 15svh);
-    height: 43cqw;
-    opacity: 0.68;
+  --x: 6%;
+  --y: 3cqw;
+  --w: 86%;
+  --angle: 5deg;
+  --turn: 2deg;
+  --dy: calc(-55cqw - 15svh);
+  height: 43cqw;
+  opacity: 0.68;
 }
 .front-layer > .rose-paper {
-    --x: 3.3%;
-    --y: 8.8cqw;
-    --w: 93.6%;
-    --angle: -7deg;
-    --dx: 3cqw;
-    --dy: calc(-71cqw - 8svh);
-    height: 37.8cqw;
-    background-color: var(--rose);
-    --paper-scale: 210px;
+  --x: 3.3%;
+  --y: 8.8cqw;
+  --w: 93.6%;
+  --angle: -7deg;
+  --dx: 3cqw;
+  --dy: calc(-71cqw - 8svh);
+  height: 37.8cqw;
+  background-color: var(--rose);
+  --paper-scale: 210px;
 }
 .front-layer > .sage-paper {
-    --x: 12%;
-    --y: 3.4cqw;
-    --w: 65.5%;
-    --angle: 7deg;
-    --turn: 3deg;
-    --dx: -1.5cqw;
-    --dy: calc(-63cqw - 12svh);
-    height: 45cqw;
-    background-color: var(--sage);
-    --paper-scale: 240px;
+  --x: 12%;
+  --y: 3.4cqw;
+  --w: 65.5%;
+  --angle: 7deg;
+  --turn: 3deg;
+  --dx: -1.5cqw;
+  --dy: calc(-63cqw - 12svh);
+  height: 45cqw;
+  background-color: var(--sage);
+  --paper-scale: 240px;
 }
 .front-layer > .corner-paper {
-    --x: 69%;
-    --y: 39cqw;
-    --w: 28.7%;
-    --angle: -9deg;
-    --turn: 9deg;
-    height: 11cqw;
-    background-color: var(--cream);
+  --x: 69%;
+  --y: 39cqw;
+  --w: 28.7%;
+  --angle: -9deg;
+  --turn: 9deg;
+  height: 11cqw;
+  background-color: var(--cream);
 }
 .front-layer > .order-slip {
-    --x: 16.6%;
-    --y: 6cqw;
-    --w: 18%;
-    --angle: 4deg;
-    --dx: -5cqw;
-    z-index: 1;
-    filter: drop-shadow(0 2px 2px #5f3d311f);
+  --x: 16.6%;
+  --y: 6cqw;
+  --w: 18%;
+  --angle: 4deg;
+  --dx: -5cqw;
+  z-index: 1;
+  filter: drop-shadow(0 2px 2px #5f3d311f);
 }
 .tape {
-    z-index: 1;
-    height: 3.7cqw;
-    background:
-        var(--fibres) center / 120px,
-        var(--taupe);
-    background-blend-mode: soft-light;
-    clip-path: polygon(
-        0 3%,
-        98% 0,
-        97% 18%,
-        99% 27%,
-        98% 48%,
-        100% 64%,
-        98% 81%,
-        99% 99%,
-        0 98%,
-        2% 85%,
-        0 66%,
-        1% 52%,
-        0 37%,
-        2% 18%
-    );
-    opacity: 0.42;
+  z-index: 1;
+  height: 3.7cqw;
+  background:
+    var(--fibres) center / 120px,
+    var(--taupe);
+  background-blend-mode: soft-light;
+  clip-path: polygon(
+    0 3%,
+    98% 0,
+    97% 18%,
+    99% 27%,
+    98% 48%,
+    100% 64%,
+    98% 81%,
+    99% 99%,
+    0 98%,
+    2% 85%,
+    0 66%,
+    1% 52%,
+    0 37%,
+    2% 18%
+  );
+  opacity: 0.42;
 }
 .tape-top {
-    --x: 14%;
-    --y: 4.8cqw;
-    --w: 18%;
-    --angle: -15deg;
+  --x: 14%;
+  --y: 4.8cqw;
+  --w: 18%;
+  --angle: -15deg;
 }
 .tape-bottom {
-    --x: 76%;
-    --y: 38.2cqw;
-    --w: 18%;
-    --angle: -17deg;
-    z-index: 5;
+  --x: 76%;
+  --y: 38.2cqw;
+  --w: 18%;
+  --angle: -17deg;
+  z-index: 5;
 }
 .disc {
-    --x: 79.1%;
-    --y: 6.6cqw;
-    --w: 20.8%;
-    --angle: -12deg;
-    --turn: 29deg;
-    --parallax: 8deg;
-    --dx: 5.5cqw;
-    z-index: 2;
-    aspect-ratio: 1;
-    background: url("/images/objects/compact-disc.webp") center / contain
-        no-repeat;
-    filter: drop-shadow(0.1cqw 0.2cqw 0.25cqw #39293130);
+  --x: 79.1%;
+  --y: 6.6cqw;
+  --w: 20.8%;
+  --angle: -12deg;
+  --turn: 29deg;
+  --parallax: 8deg;
+  --dx: 5.5cqw;
+  z-index: 2;
+  aspect-ratio: 1;
+  background: url("/images/objects/compact-disc.webp") center / contain
+    no-repeat;
+  filter: drop-shadow(0.1cqw 0.2cqw 0.25cqw #39293130);
 }
 
 .fawn-print {
-    --x: 13.45%;
-    --y: 7.2cqw;
-    --w: 23.4%;
-    --angle: -11deg;
-    --turn: -7deg;
-    --parallax: 2.8deg;
-    --dx: -4cqw;
-    --dy: calc(-55cqw - 11svh);
-    z-index: 4;
-    aspect-ratio: 0.8;
-    padding: 1.7cqw 1.6cqw 4.3cqw;
-    background-color: var(--paper);
-    box-shadow: 0.13cqw 0.36cqw 0.48cqw #62493d49;
+  --x: 13.45%;
+  --y: 7.2cqw;
+  --w: 23.4%;
+  --angle: -11deg;
+  --turn: -7deg;
+  --parallax: 2.8deg;
+  --dx: -4cqw;
+  --dy: calc(-55cqw - 11svh);
+  z-index: 4;
+  aspect-ratio: 0.8;
+  padding: 1.7cqw 1.6cqw 4.3cqw;
+  background-color: var(--paper);
+  box-shadow: 0.13cqw 0.36cqw 0.48cqw #62493d49;
 }
 .fawn-fabric {
-    height: 100%;
-    display: grid;
-    place-items: center;
-    color: color-mix(in srgb, var(--berry) 68%, #30272a);
-    background-color: color-mix(in srgb, var(--sage) 86%, var(--taupe));
-    outline: 1px solid color-mix(in srgb, var(--taupe), transparent 43%);
-    --paper-scale: 170px;
+  height: 100%;
+  display: grid;
+  place-items: center;
+  color: color-mix(in srgb, var(--berry) 68%, #30272a);
+  background-color: color-mix(in srgb, var(--sage) 86%, var(--taupe));
+  outline: 1px solid color-mix(in srgb, var(--taupe), transparent 43%);
+  --paper-scale: 170px;
 }
 .resting-fawn {
-    width: 71%;
-    margin-top: 8%;
+  width: 71%;
+  margin-top: 8%;
 }
 .print-heart {
-    position: absolute;
-    bottom: 2.4%;
-    right: 6.7%;
-    color: var(--berry);
-    font:
-        700 2.6cqw/1 Georgia,
-        serif;
+  position: absolute;
+  bottom: 2.4%;
+  right: 6.7%;
+  color: var(--berry);
+  font:
+    700 2.6cqw/1 Georgia,
+    serif;
 }
 
 .postage-stamp {
-    --x: 35.6%;
-    --y: 1.25cqw;
-    --w: 8.6%;
-    --angle: -8deg;
-    --turn: -12deg;
-    --parallax: -2deg;
-    --dx: -3cqw;
-    --dy: calc(-52cqw - 10svh);
-    z-index: 5;
-    aspect-ratio: 0.78;
+  --x: 35.6%;
+  --y: 1.25cqw;
+  --w: 8.6%;
+  --angle: -8deg;
+  --turn: -12deg;
+  --parallax: -2deg;
+  --dx: -3cqw;
+  --dy: calc(-52cqw - 10svh);
+  z-index: 5;
+  aspect-ratio: 0.78;
 }
 .stamp-print {
-    width: 100%;
-    height: 100%;
-    display: grid;
-    place-items: center;
-    border: 0.45cqw dotted var(--paper);
-    background-color: color-mix(in srgb, var(--taupe) 70%, var(--cream));
-    background-clip: padding-box;
-    color: color-mix(in srgb, var(--ink) 76%, var(--berry));
-    outline: 0.25cqw solid var(--paper);
-    outline-offset: -0.32cqw;
-    --paper-scale: 90px;
+  width: 100%;
+  height: 100%;
+  display: grid;
+  place-items: center;
+  border: 0.45cqw dotted var(--paper);
+  background-color: color-mix(in srgb, var(--taupe) 70%, var(--cream));
+  background-clip: padding-box;
+  color: color-mix(in srgb, var(--ink) 76%, var(--berry));
+  outline: 0.25cqw solid var(--paper);
+  outline-offset: -0.32cqw;
+  --paper-scale: 90px;
 }
 .stamp-print > span {
-    width: 60%;
+  width: 60%;
 }
 .postmark {
-    position: absolute;
-    top: 24%;
-    left: 94%;
-    width: 110%;
-    height: 66%;
-    opacity: 0.75;
+  position: absolute;
+  top: 24%;
+  left: 94%;
+  width: 110%;
+  height: 66%;
+  opacity: 0.75;
 }
 .postmark i {
-    display: block;
-    height: 19%;
-    border-top: 1px solid var(--berry);
-    border-radius: 60% 50% 0 0;
-    transform: skewY(7deg);
+  display: block;
+  height: 19%;
+  border-top: 1px solid var(--berry);
+  border-radius: 60% 50% 0 0;
+  transform: skewY(7deg);
 }
 .postmark i:nth-child(2) {
-    margin-top: 6%;
+  margin-top: 6%;
 }
 .postmark i:nth-child(3) {
-    margin-top: 6%;
+  margin-top: 6%;
 }
 .side-stamp {
-    --x: 92%;
-    --y: 29.7cqw;
-    --w: 6.25%;
-    --angle: 15deg;
-    --turn: 17deg;
-    --dx: 3cqw;
-    z-index: 7;
+  --x: 92%;
+  --y: 29.7cqw;
+  --w: 6.25%;
+  --angle: 15deg;
+  --turn: 17deg;
+  --dx: 3cqw;
+  z-index: 7;
 }
 .side-stamp .stamp-print {
-    background-color: var(--sage);
-    color: color-mix(in srgb, var(--berry) 65%, var(--ink));
+  background-color: var(--sage);
+  color: color-mix(in srgb, var(--berry) 65%, var(--ink));
 }
 .side-stamp .stamp-print > span {
-    width: 45%;
+  width: 45%;
 }
 
 .title-paper {
-    --x: 37.8%;
-    --y: 8.3cqw;
-    --w: 51.3%;
-    --angle: -3deg;
-    --turn: 3deg;
-    --dx: 0.45cqw;
-    --dy: calc(-64cqw - 14svh);
-    z-index: 6;
-    height: 32cqw;
-    color: var(--berry);
-    filter: drop-shadow(0.15cqw 0.26cqw 0.23cqw #76584549);
+  --x: 37.8%;
+  --y: 8.3cqw;
+  --w: 51.3%;
+  --angle: -3deg;
+  --turn: 3deg;
+  --dx: 0.45cqw;
+  --dy: calc(-64cqw - 14svh);
+  z-index: 6;
+  height: 32cqw;
+  color: var(--berry);
+  filter: drop-shadow(0.15cqw 0.26cqw 0.23cqw #76584549);
 }
 .title-stock {
-    position: absolute;
-    inset: 0;
-    background-color: var(--paper);
+  position: absolute;
+  inset: 0;
+  background-color: var(--paper);
 }
 .title-paper::before {
-    content: "";
-    position: absolute;
-    inset: -0.8% 0.6% 1.4% -0.55%;
-    transform: rotate(0.4deg);
-    mask: url("/images/torn-paper-edges.png") center / 100% 100% no-repeat;
-    background:
-        var(--fibres) center / 250px,
-        color-mix(in srgb, var(--paper) 85%, white);
-    background-blend-mode: soft-light;
+  content: "";
+  position: absolute;
+  inset: -0.8% 0.6% 1.4% -0.55%;
+  transform: rotate(0.4deg);
+  mask: url("/images/torn-paper-edges.png") center / 100% 100% no-repeat;
+  background:
+    var(--fibres) center / 250px,
+    color-mix(in srgb, var(--paper) 85%, white);
+  background-blend-mode: soft-light;
 }
 .stitched-name {
-    position: absolute;
-    left: 8%;
-    top: 19%;
-    width: 63%;
+  position: absolute;
+  left: 8%;
+  top: 19%;
+  width: 63%;
 }
 .stitched-fawn {
-    position: absolute;
-    right: 8.3%;
-    bottom: 15%;
-    width: 21.2%;
+  position: absolute;
+  right: 8.3%;
+  bottom: 15%;
+  width: 21.2%;
 }
 .hero-discipline {
-    position: absolute;
-    top: 79.5%;
-    left: 7%;
-    width: 66%;
-    font: 600 clamp(0.82rem, 1.33cqw, 1.5rem)/1.2 var(--mono);
-    text-align: center;
-    text-transform: uppercase;
-    letter-spacing: 0.065em;
+  position: absolute;
+  top: 79.5%;
+  left: 7%;
+  width: 66%;
+  font: 600 clamp(0.82rem, 1.33cqw, 1.5rem)/1.2 var(--mono);
+  text-align: center;
+  text-transform: uppercase;
+  letter-spacing: 0.065em;
 }
 .sprig {
-    z-index: 5;
-    color: color-mix(in srgb, var(--taupe) 22%, #302e22);
-    pointer-events: none;
+  z-index: 5;
+  color: color-mix(in srgb, var(--taupe) 22%, #302e22);
+  pointer-events: none;
 }
 .sprig-left {
-    --x: 1.5%;
-    --y: 5.1cqw;
-    --w: 14.2%;
-    --angle: -14deg;
-    --turn: -15deg;
-    --dx: -3cqw;
-    z-index: 3;
+  --x: 1.5%;
+  --y: 5.1cqw;
+  --w: 14.2%;
+  --angle: -14deg;
+  --turn: -15deg;
+  --dx: -3cqw;
+  z-index: 3;
 }
 .sprig-right {
-    --x: 82%;
-    --y: 34.4cqw;
-    --w: 12.1%;
-    --angle: 52deg;
-    --turn: 13deg;
-    --dx: 2.4cqw;
-    z-index: 7;
+  --x: 82%;
+  --y: 34.4cqw;
+  --w: 12.1%;
+  --angle: 52deg;
+  --turn: 13deg;
+  --dx: 2.4cqw;
+  z-index: 7;
 }
 .title-star {
-    position: absolute;
-    top: 23%;
-    left: 6.7%;
-    width: 5.2%;
+  position: absolute;
+  top: 23%;
+  left: 6.7%;
+  width: 5.2%;
 }
 .desk-star-left {
-    --x: 1.8%;
-    --y: 32.8cqw;
-    --w: 3.7%;
-    --angle: -8deg;
-    z-index: 5;
-    color: var(--berry);
+  --x: 1.8%;
+  --y: 32.8cqw;
+  --w: 3.7%;
+  --angle: -8deg;
+  z-index: 5;
+  color: var(--berry);
 }
 .desk-star-top {
-    --x: 77.5%;
-    --y: 3.8cqw;
-    --w: 3.2%;
-    --angle: 5deg;
-    z-index: 4;
-    color: var(--berry);
+  --x: 77.5%;
+  --y: 3.8cqw;
+  --w: 3.2%;
+  --angle: 5deg;
+  z-index: 4;
+  color: var(--berry);
 }
 .desk-star-right {
-    --x: 96.3%;
-    --y: 6.8cqw;
-    --w: 2.4%;
-    --angle: 10deg;
-    z-index: 5;
-    color: var(--berry);
+  --x: 96.3%;
+  --y: 6.8cqw;
+  --w: 2.4%;
+  --angle: 10deg;
+  z-index: 5;
+  color: var(--berry);
 }
 
 .desktop-note {
-    --note-unit: 1cqw;
-    --x: 6.6%;
-    --y: 36.3cqw;
-    --w: 23%;
-    --angle: 0.25deg;
-    --turn: -3deg;
-    --dy: calc(-59cqw - 13svh);
-    --dx: -3cqw;
-    z-index: 8;
-    display: flex;
-    flex-direction: column;
-    min-height: calc(10.8 * var(--note-unit));
-    border: 1px solid color-mix(in srgb, var(--berry), var(--taupe) 40%);
-    background-color: var(--paper);
-    box-shadow:
-        1px 1px 0 var(--paper),
-        3px 3px 0 #fff5,
-        calc(0.14 * var(--note-unit)) calc(0.2 * var(--note-unit))
-        calc(0.49 * var(--note-unit)) #74474b38;
-    color: var(--berry);
-    text-decoration: none;
+  --note-unit: 1cqw;
+  --x: 6.6%;
+  --y: 36.3cqw;
+  --w: 23%;
+  --angle: 0.25deg;
+  --turn: -3deg;
+  --dy: calc(-59cqw - 13svh);
+  --dx: -3cqw;
+  z-index: 8;
+  display: flex;
+  flex-direction: column;
+  min-height: calc(10.8 * var(--note-unit));
+  border: 1px solid color-mix(in srgb, var(--berry), var(--taupe) 40%);
+  background-color: var(--paper);
+  box-shadow:
+    1px 1px 0 var(--paper),
+    3px 3px 0 #fff5,
+    calc(0.14 * var(--note-unit)) calc(0.2 * var(--note-unit))
+      calc(0.49 * var(--note-unit)) #74474b38;
+  color: var(--berry);
+  text-decoration: none;
 }
 .desktop-note[data-floating] {
-    position: fixed;
-    z-index: 30;
-    width: var(--floating-note-width);
-    max-width: calc(100% - 16px);
-    transform: none;
+  position: fixed;
+  z-index: 30;
+  width: var(--floating-note-width);
+  max-width: calc(100% - 16px);
+  transform: none;
 }
 .desktop-note[data-floating][data-page-anchored] {
-    position: absolute;
+  position: absolute;
 }
 @media (max-height: 360px) {
-    .desktop-note[data-floating] {
-        max-height: calc(100svh - 16px);
-    }
-    .desktop-note[data-floating] .note-body {
-        overflow: auto;
-    }
+  .desktop-note[data-floating] {
+    max-height: calc(100svh - 16px);
+  }
+  .desktop-note[data-floating] .note-body {
+    overflow: auto;
+  }
 }
 .note-bar[data-drag-handle] {
-    cursor: grab;
-    touch-action: none;
-    user-select: none;
+  cursor: grab;
+  touch-action: none;
+  user-select: none;
 }
 .desktop-note[data-dragging] .note-bar {
-    cursor: grabbing;
+  cursor: grabbing;
 }
 .note-bar[data-drag-handle]:focus-visible {
-    outline: 2px solid var(--berry);
-    outline-offset: -2px;
+  outline: 2px solid var(--berry);
+  outline-offset: -2px;
 }
 .note-bar {
-    display: flex;
-    align-items: center;
-    gap: 0.65em;
-    padding: 0.31em 0.6em;
-    background-color: color-mix(in srgb, var(--blush) 63%, var(--rose));
-    border-bottom: 1px solid color-mix(in srgb, var(--berry) 62%, var(--blush));
-    box-shadow: inset 1px 1px var(--blush);
-    color: var(--ink);
-    font: 500 clamp(0.75rem, calc(1.13 * var(--note-unit)), 1.06rem)/1.25 var(--mono);
+  display: flex;
+  align-items: center;
+  gap: 0.65em;
+  padding: 0.31em 0.6em;
+  background-color: color-mix(in srgb, var(--blush) 63%, var(--rose));
+  border-bottom: 1px solid color-mix(in srgb, var(--berry) 62%, var(--blush));
+  box-shadow: inset 1px 1px var(--blush);
+  color: var(--ink);
+  font: 500 clamp(0.75rem, calc(1.13 * var(--note-unit)), 1.06rem)/1.25
+    var(--mono);
 }
 .note-file {
-    width: 0.76em;
-    height: 0.88em;
-    border: 1px solid currentColor;
-    background-color: var(--paper);
-    box-shadow: 1px 1px 0 color-mix(in srgb, var(--berry), transparent 40%);
+  width: 0.76em;
+  height: 0.88em;
+  border: 1px solid currentColor;
+  background-color: var(--paper);
+  box-shadow: 1px 1px 0 color-mix(in srgb, var(--berry), transparent 40%);
 }
 .note-controls {
-    display: flex;
-    gap: 0.18em;
-    margin-left: auto;
+  display: flex;
+  gap: 0.18em;
+  margin-left: auto;
 }
 .note-bar[data-drag-handle] .note-controls {
-    cursor: default;
+  cursor: default;
 }
 .note-control {
-    display: grid;
-    place-items: center;
-    width: 1.32em;
-    aspect-ratio: 1;
-    border: 1px solid var(--berry);
-    border-top-color: var(--paper);
-    border-left-color: var(--paper);
-    background: color-mix(in srgb, var(--blush), var(--cream) 45%);
-    box-shadow: inset -1px -1px
-        color-mix(in srgb, var(--berry), transparent 37%);
+  display: grid;
+  place-items: center;
+  width: 1.32em;
+  aspect-ratio: 1;
+  border: 1px solid var(--berry);
+  border-top-color: var(--paper);
+  border-left-color: var(--paper);
+  background: color-mix(in srgb, var(--blush), var(--cream) 45%);
+  box-shadow: inset -1px -1px color-mix(in srgb, var(--berry), transparent 37%);
 }
 .note-control::after {
-    content: "";
-    width: 54%;
+  content: "";
+  width: 54%;
 }
 .note-minimize::after {
-    height: 2px;
-    align-self: end;
-    margin-bottom: 25%;
-    background: currentColor;
+  height: 2px;
+  align-self: end;
+  margin-bottom: 25%;
+  background: currentColor;
 }
 .note-maximize::after {
-    aspect-ratio: 1;
-    border: 1px solid;
-    border-top-width: 2px;
+  aspect-ratio: 1;
+  border: 1px solid;
+  border-top-width: 2px;
 }
 .note-close::after {
-    aspect-ratio: 1;
-    background:
-        linear-gradient(
-            45deg,
-            transparent 40%,
-            currentColor 41% 59%,
-            transparent 60%
-        ),
-        linear-gradient(
-            -45deg,
-            transparent 40%,
-            currentColor 41% 59%,
-            transparent 60%
-        );
+  aspect-ratio: 1;
+  background:
+    linear-gradient(
+      45deg,
+      transparent 40%,
+      currentColor 41% 59%,
+      transparent 60%
+    ),
+    linear-gradient(
+      -45deg,
+      transparent 40%,
+      currentColor 41% 59%,
+      transparent 60%
+    );
 }
 .note-body {
-    display: block;
-    flex: 1;
-    padding: 0.8em 0.85em;
-    font:
-        400 clamp(0.9rem, calc(1.25 * var(--note-unit)), 1.25rem)/1.4 Alata,
-        var(--sans);
-    text-wrap: balance;
-    background-color: var(--paper);
-    text-decoration: none;
+  display: block;
+  flex: 1;
+  padding: 0.8em 0.85em;
+  font:
+    400 clamp(0.9rem, calc(1.25 * var(--note-unit)), 1.25rem)/1.4 Alata,
+    var(--sans);
+  text-wrap: balance;
+  background-color: var(--paper);
+  text-decoration: none;
 }
 .note-body:hover {
-    text-decoration: underline;
-    text-underline-offset: 0.16em;
+  text-decoration: underline;
+  text-underline-offset: 0.16em;
 }
 .note-body:focus-visible {
-    outline-offset: -3px;
+  outline-offset: -3px;
 }
 
 /* The papers rearrange into the About spread after the cover lifts. */
@@ -565,675 +564,672 @@
 .bio-sheet,
 .services-sheet,
 .rose-slip {
-    container-type: inline-size;
+  container-type: inline-size;
 }
 .index-heading,
 .letter-seal {
-    font-family: var(--label);
-    text-transform: uppercase;
+  font-family: var(--label);
+  text-transform: uppercase;
 }
 .index-sheet {
-    --x: 49%;
-    --y: 9.4cqw;
-    --w: 29.5%;
-    --angle: 7deg;
-    --dx: -39.1cqw;
-    --dy: -5.7cqw;
-    --turn: -14deg;
-    --bow: 6cqw;
-    z-index: 4;
-    aspect-ratio: 0.68;
-    padding: 0 1.1% 0.6%;
-    display: flex;
-    flex-direction: column;
-    background: linear-gradient(
-        110deg,
-        var(--rose),
-        color-mix(in srgb, var(--rose), var(--berry) 22%) 60%,
-        var(--rose)
-    );
-    box-shadow: 0.09cqw 0.2cqw 0.29cqw #3d2a334d;
+  --x: 49%;
+  --y: 9.4cqw;
+  --w: 29.5%;
+  --angle: 7deg;
+  --dx: -39.1cqw;
+  --dy: -5.7cqw;
+  --turn: -14deg;
+  --bow: 6cqw;
+  z-index: 4;
+  aspect-ratio: 0.68;
+  padding: 0 1.1% 0.6%;
+  display: flex;
+  flex-direction: column;
+  background: linear-gradient(
+    110deg,
+    var(--rose),
+    color-mix(in srgb, var(--rose), var(--berry) 22%) 60%,
+    var(--rose)
+  );
+  box-shadow: 0.09cqw 0.2cqw 0.29cqw #3d2a334d;
 }
 .index-heading {
-    display: grid;
-    place-items: center;
-    flex: 0 0 13.5%;
-    font-size: 5cqw;
-    font-weight: 800;
-    letter-spacing: -0.045em;
+  display: grid;
+  place-items: center;
+  flex: 0 0 13.5%;
+  font-size: 5cqw;
+  font-weight: 800;
+  letter-spacing: -0.045em;
 }
 .proof-grid {
-    flex: 1;
-    min-height: 0;
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    grid-template-rows: repeat(3, 1fr);
-    gap: 1px;
-    border: 1px solid #4d3d3b;
-    background: #6d5655;
+  flex: 1;
+  min-height: 0;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  grid-template-rows: repeat(3, 1fr);
+  gap: 1px;
+  border: 1px solid #4d3d3b;
+  background: #6d5655;
 }
 .proof-grid figure {
-    min-width: 0;
-    min-height: 0;
-    padding: 6% 7% 3%;
-    display: flex;
-    flex-direction: column;
-    background: var(--paper);
-    overflow: hidden;
+  min-width: 0;
+  min-height: 0;
+  padding: 6% 7% 3%;
+  display: flex;
+  flex-direction: column;
+  background: var(--paper);
+  overflow: hidden;
 }
 .proof-grid img {
-    min-height: 0;
-    width: 100%;
-    height: 0;
-    flex: 1;
-    object-fit: cover;
+  min-height: 0;
+  width: 100%;
+  height: 0;
+  flex: 1;
+  object-fit: cover;
 }
 .proof-grid figcaption {
-    font:
-        italic 4.35cqw/1.2 Georgia,
-        serif;
-    margin-top: 3%;
+  font:
+    italic 4.35cqw/1.2 Georgia,
+    serif;
+  margin-top: 3%;
 }
 .bio-sheet {
-    --bio-paper: #933b5b;
-    --x: 18%;
-    --y: 6.4cqw;
-    --w: 34%;
-    --angle: -8deg;
-    --dx: 4.2cqw;
-    --dy: -0.9cqw;
-    --turn: 9deg;
-    --bow: 7.5cqw;
-    z-index: 5;
-    aspect-ratio: 0.758;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    justify-content: flex-start;
-    gap: 3.5%;
-    padding: 0.6% 0 1.8%;
-    background: linear-gradient(
-        115deg,
-        color-mix(in srgb, var(--bio-paper), white 12%),
-        var(--bio-paper) 85%,
-        color-mix(in srgb, var(--bio-paper), white 8%)
-    );
-    color: #e6daca;
-    box-shadow: 0 0.13cqw 0.23cqw #3b455634;
+  --bio-paper: #933b5b;
+  --x: 18%;
+  --y: 6.4cqw;
+  --w: 34%;
+  --angle: -8deg;
+  --dx: 4.2cqw;
+  --dy: -0.9cqw;
+  --turn: 9deg;
+  --bow: 7.5cqw;
+  z-index: 5;
+  aspect-ratio: 0.758;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-start;
+  gap: 3.5%;
+  padding: 0.6% 0 1.8%;
+  background: linear-gradient(
+    115deg,
+    color-mix(in srgb, var(--bio-paper), white 12%),
+    var(--bio-paper) 85%,
+    color-mix(in srgb, var(--bio-paper), white 8%)
+  );
+  color: #e6daca;
+  box-shadow: 0 0.13cqw 0.23cqw #3b455634;
 }
 .bio-sheet h2 {
-    width: 88%;
-    text-align: center;
-    font-size: 14cqw;
-    line-height: 1.05;
-    letter-spacing: -0.04em;
+  width: 88%;
+  text-align: center;
+  font-size: 14cqw;
+  line-height: 1.05;
+  letter-spacing: -0.04em;
 }
 .bio-sheet .about-title {
-    width: 78%;
-    margin-top: 2.5%;
+  width: 78%;
+  margin-top: 2.5%;
 }
 .about-title img {
-    display: block;
-    width: 100%;
-    height: auto;
+  display: block;
+  width: 100%;
+  height: auto;
 }
 .letter-body {
-    padding: 0 11%;
-    display: grid;
-    align-content: start;
-    grid-template-columns: 1fr;
-    flex: 1;
-    min-height: 0;
-    width: 100%;
-    gap: 0.5em;
-    font-size: clamp(0.65rem, 4.3cqw, 1.45rem);
-    line-height: 1.35;
-    letter-spacing: -0.035em;
+  padding: 0 11%;
+  display: grid;
+  align-content: start;
+  grid-template-columns: 1fr;
+  flex: 1;
+  min-height: 0;
+  width: 100%;
+  gap: 0.5em;
+  font-size: clamp(0.65rem, 4.3cqw, 1.45rem);
+  line-height: 1.35;
+  letter-spacing: -0.035em;
 }
 .letter-seal {
-    position: relative;
-    z-index: 1;
-    flex-shrink: 0;
-    margin-top: auto;
-    margin-bottom: 2.5%;
-    max-width: 42%;
-    text-align: center;
-    padding: 4% 6%;
-    border: 3px double #e6daca;
-    outline: 1px dotted #e6daca;
-    outline-offset: 2px;
-    color: #aabaae;
-    font-size: 3.8cqw;
-    font-weight: 750;
-    text-decoration: none;
-    letter-spacing: -0.035em;
+  position: relative;
+  z-index: 1;
+  flex-shrink: 0;
+  margin-top: auto;
+  margin-bottom: 2.5%;
+  max-width: 42%;
+  text-align: center;
+  padding: 4% 6%;
+  border: 3px double #e6daca;
+  outline: 1px dotted #e6daca;
+  outline-offset: 2px;
+  color: #aabaae;
+  font-size: 3.8cqw;
+  font-weight: 750;
+  text-decoration: none;
+  letter-spacing: -0.035em;
 }
 .letter-seal:hover {
-    background: var(--blush);
+  background: var(--blush);
 }
 .services-sheet {
-    --sage: #6c847a;
-    --x: 66.5%;
-    --y: 70cqw;
-    --w: 19%;
-    --angle: 13deg;
-    --dx: -9cqw;
-    --dy: -66.5cqw;
-    --turn: -4deg;
-    z-index: 3;
-    aspect-ratio: 0.4;
-    display: flex;
-    flex-direction: column;
-    overflow: hidden;
-    background: var(--sage);
-    box-shadow: 0.08cqw 0.12cqw 0.2cqw #505c442e;
+  --sage: #6c847a;
+  --x: 66.5%;
+  --y: 70cqw;
+  --w: 19%;
+  --angle: 13deg;
+  --dx: -9cqw;
+  --dy: -66.5cqw;
+  --turn: -4deg;
+  z-index: 3;
+  aspect-ratio: 0.4;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  background: var(--sage);
+  box-shadow: 0.08cqw 0.12cqw 0.2cqw #505c442e;
 }
 .service-fold {
-    flex: 1;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 11% 7%;
+  background: linear-gradient(
+    136deg,
+    color-mix(in srgb, var(--sage), var(--paper) 13%),
+    var(--sage)
+  );
+  text-align: center;
+}
+.service-fold + .service-fold {
+  border-top: 1px solid var(--taupe);
+  background: linear-gradient(
+    165deg,
+    color-mix(in srgb, var(--sage), var(--taupe) 35%),
+    var(--sage) 25%,
+    var(--sage)
+  );
+}
+.service-fold ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  color: #fff;
+  font: 400 7.5cqw/1.85 var(--script);
+}
+.studio-tools {
+  width: 92%;
+  height: auto;
+}
+.rose-slip {
+  --x: 86.3%;
+  --y: 68cqw;
+  --w: 16.1%;
+  --angle: -4deg;
+  --dx: -4.4cqw;
+  --dy: -48.5cqw;
+  --turn: 0.5deg;
+  z-index: 2;
+  aspect-ratio: 0.82;
+  overflow: hidden;
+  background: transparent;
+}
+.rose-slip img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  filter: none;
+  mix-blend-mode: normal;
+  opacity: 1;
+}
+.moving-desk .spread .piece {
+  opacity: clamp(0, (var(--spread) - 0.035) * 3.5, 1);
+}
+@media (hover: none) and (pointer: coarse) {
+  /* A fixed blend layer over the whole screen adds work during scroll. */
+  .moving-desk body::after {
+    display: none;
+  }
+  .moving-desk .front-layer {
+    will-change: transform;
+  }
+  .moving-desk .spread {
+    position: absolute;
+    inset: 0;
+    display: block;
+    will-change: transform, opacity;
+  }
+  .moving-desk .artboard .piece {
+    transform: translate(calc(var(--dx) * var(--t)), calc(var(--dy) * var(--t)))
+      rotate(calc(var(--angle) + var(--turn) * var(--t)));
+  }
+  .moving-desk .front-layer > .piece {
+    --t: 0;
+  }
+  .moving-desk .spread .piece {
+    --t: 1;
+    opacity: 1;
+  }
+}
+.about-flower {
+  --x: 6%;
+  --y: 17cqw;
+  --w: 14%;
+  --angle: -9deg;
+  --dx: 1cqw;
+  --dy: 2cqw;
+  color: #5b6146;
+  z-index: 4;
+  pointer-events: none;
+}
+.about-star {
+  z-index: 6;
+  color: var(--berry);
+}
+.about-star-left {
+  --x: 2.4%;
+  --y: 9.8cqw;
+  --w: 4.1%;
+  --angle: -11deg;
+  --dy: 3cqw;
+}
+.about-star-left-small {
+  --x: 2.25%;
+  --y: 23.5cqw;
+  --w: 2%;
+  --angle: 11deg;
+  --dy: 3cqw;
+}
+.about-star-right {
+  --x: 91%;
+  --y: 8cqw;
+  --w: 4.4%;
+  --angle: 9deg;
+  --dy: 3cqw;
+}
+.about-star-right-small {
+  --x: 95.2%;
+  --y: 13.9cqw;
+  --w: 2.2%;
+  --angle: -8deg;
+  --dy: 3cqw;
+}
+/* A normal document flow also exposes the letters with scripting or motion turned off. */
+:root:not(.moving-desk) .folio {
+  overflow: clip;
+}
+:root:not(.moving-desk) .spread {
+  position: relative;
+  display: grid;
+  align-items: center;
+  grid-template-columns: 1.08fr 0.64fr;
+  gap: 2.4%;
+  width: min(64%, 1000px);
+  margin: 5vw auto 6vw;
+}
+:root:not(.moving-desk) .spread .piece {
+  position: relative;
+  inset: auto;
+  width: 100%;
+  transform: none;
+}
+:root:not(.moving-desk) .rose-slip {
+  display: none;
+}
+:root:not(.moving-desk) .index-sheet {
+  padding: 0 3% 2%;
+}
+:root:not(.moving-desk) .spread :is(.about-star, .about-flower) {
+  position: absolute;
+  left: var(--static-x, auto);
+  right: var(--static-right, auto);
+  top: var(--y);
+  width: var(--w);
+  transform: rotate(var(--angle));
+}
+:root:not(.moving-desk) .about-flower {
+  --static-x: -12%;
+}
+:root:not(.moving-desk) .about-star-left,
+:root:not(.moving-desk) .about-star-left-small {
+  --static-x: -5%;
+}
+:root:not(.moving-desk) .about-star-right,
+:root:not(.moving-desk) .about-star-right-small {
+  --static-right: -5%;
+}
+
+@media (max-aspect-ratio: 1/1) {
+  .folio {
+    --board-width: min(100%, calc(var(--stage-h) * 0.704));
+    --board-ratio: 100 / 142;
+    --travel: max(355px, 84svh);
+  }
+  :where(.front-layer) > .piece {
+    --dy: calc(-146cqw - 6svh);
+  }
+  .front-layer > .backing-folder {
+    --x: 8%;
+    --y: 10cqw;
+    --w: 85%;
+    --dy: calc(-138cqw - 12svh);
+    height: 113cqw;
+  }
+  .front-layer > .rose-paper {
+    --x: 2.8%;
+    --y: 19cqw;
+    --w: 94%;
+    --dy: calc(-144cqw - 7svh);
+    height: 101cqw;
+  }
+  .front-layer > .sage-paper {
+    --x: 13%;
+    --y: 8.7cqw;
+    --w: 68%;
+    --dy: calc(-146cqw - 10svh);
+    height: 115cqw;
+  }
+  .front-layer > .corner-paper {
+    --x: 57%;
+    --y: 111cqw;
+    --w: 38%;
+    height: 21cqw;
+  }
+  .front-layer > .order-slip {
+    --x: 13%;
+    --y: 8.5cqw;
+    --w: 29%;
+  }
+  .tape-top {
+    --x: 11%;
+    --y: 8cqw;
+    --w: 30%;
+    height: 6cqw;
+  }
+  .tape-bottom {
+    --x: 65%;
+    --y: 90cqw;
+    --w: 28%;
+    height: 6cqw;
+  }
+  .disc {
+    --x: 63%;
+    --y: 27.2cqw;
+    --w: 34%;
+  }
+  .fawn-print {
+    --x: 13.5%;
+    --y: 9.9cqw;
+    --w: 39%;
+    --angle: -10deg;
+    --dy: calc(-137cqw - 7svh);
+    padding: 2.5cqw 2.5cqw 7.5cqw;
+  }
+  .print-heart {
+    font-size: 4.6cqw;
+  }
+  .postage-stamp {
+    --x: 58%;
+    --y: 8.7cqw;
+    --w: 15%;
+    --dy: calc(-145cqw - 6svh);
+  }
+  .stamp-print {
+    border-width: 0.8cqw;
+  }
+  .side-stamp {
+    --x: 87%;
+    --y: 72cqw;
+    --w: 10.5%;
+    --dy: calc(-141cqw - 7svh);
+  }
+  .title-paper {
+    --x: 8%;
+    --y: 47.5cqw;
+    --w: 84%;
+    --angle: -3deg;
+    --dy: calc(-158cqw - 6svh);
+    height: 50cqw;
+  }
+  .stitched-name {
+    top: 18%;
+  }
+  .stitched-fawn {
+    right: 7.7%;
+    bottom: 14.5%;
+    width: 22%;
+  }
+  .hero-discipline {
+    top: 78%;
+    left: 6%;
+    width: 68%;
+    font-size: clamp(0.67rem, 2.8cqw, 1.07rem);
+    letter-spacing: 0;
+  }
+  .sprig-left {
+    --x: 3.6%;
+    --y: 18.5cqw;
+    --w: 15.8%;
+  }
+  .sprig-right {
+    --x: 76%;
+    --y: 99cqw;
+    --w: 15%;
+    --angle: 45deg;
+  }
+  .desk-star-left {
+    --x: 3.5%;
+    --y: 91cqw;
+    --w: 6.7%;
+  }
+  .desk-star-top {
+    --x: 83%;
+    --y: 19.5cqw;
+    --w: 6%;
+  }
+  .desk-star-right {
+    --x: 90%;
+    --y: 5cqw;
+    --w: 4.6%;
+  }
+  .desktop-note {
+    --x: 7.5%;
+    --y: 100.5cqw;
+    --w: 68%;
+    --dy: calc(-150cqw - 8svh);
+    min-height: 0;
+  }
+  .note-body {
+    padding: 0.7em 0.65em;
+  }
+
+  .index-sheet {
+    --x: 35%;
+    --y: 37cqw;
+    --w: 52%;
+    --dx: -29.8cqw;
+    --dy: -30.6cqw;
+    --turn: -16deg;
+    padding-inline: 1.7%;
+  }
+  .bio-sheet {
+    --x: 31%;
+    --y: 44cqw;
+    --w: 65.5%;
+    --dx: -16cqw;
+    --dy: -12.5cqw;
+    --turn: 7deg;
+    --bow: 10cqw;
+  }
+  .bio-sheet h2 {
+    font-size: 14cqw;
+  }
+  .letter-body {
+    grid-template-columns: 1fr;
+    gap: 0.6em;
+    font-size: clamp(0.8rem, 5.1cqw, 1.05rem);
+    line-height: 1.22;
+    letter-spacing: -0.025em;
+  }
+  .letter-seal {
+    margin-top: 2%;
+    font-size: max(0.68rem, 4.1cqw);
+    padding: 3% 5%;
+  }
+  .services-sheet {
+    --x: 84%;
+    --y: 166cqw;
+    --w: 28%;
+    --dx: -16cqw;
+    --dy: -108cqw;
+    --turn: -1deg;
+  }
+  .rose-slip {
+    --x: 76%;
+    --y: 162cqw;
+    --w: 24%;
+    --dx: -3cqw;
+    --dy: -132cqw;
+    --turn: 9deg;
+  }
+  .about-star-left {
+    --x: 1.9%;
+    --y: 69cqw;
+    --w: 5.6%;
+  }
+  .about-flower {
+    --x: 2%;
+    --y: 47cqw;
+    --w: 10%;
+  }
+  .about-star-left-small {
+    --x: 9%;
+    --y: 75cqw;
+    --w: 3.7%;
+  }
+  .about-star-right {
+    --x: 85%;
+    --y: 11cqw;
+    --w: 7.1%;
+  }
+  .about-star-right-small {
+    --x: 93%;
+    --y: 20cqw;
+    --w: 4%;
+  }
+  .about-marker {
+    top: min(142vw, var(--stage-h));
+  }
+  :root:not(.moving-desk) .spread {
+    width: min(85%, 490px);
+    grid-template-columns: 1fr;
+    gap: 2rem;
+    margin-block: 3rem;
+  }
+  :root:not(.moving-desk) .bio-sheet {
+    grid-row: 1;
+    padding-block: 1rem;
+  }
+  :root:not(.moving-desk) .services-sheet {
+    flex-direction: row;
+    aspect-ratio: auto;
+  }
+  :root:not(.moving-desk) .service-fold {
+    padding: 5% 2%;
+  }
+  :root:not(.moving-desk) .service-fold ul {
+    font-size: 3.8cqw;
+  }
+}
+@media (max-width: 760px) and (orientation: portrait) {
+  .moving-desk .spread {
+    position: absolute;
+    inset: 0;
     display: flex;
     flex-direction: column;
     align-items: center;
     justify-content: center;
-    padding: 11% 7%;
-    background: linear-gradient(
-        136deg,
-        color-mix(in srgb, var(--sage), var(--paper) 13%),
-        var(--sage)
-    );
-    text-align: center;
-}
-.service-fold + .service-fold {
-    border-top: 1px solid var(--taupe);
-    background: linear-gradient(
-        165deg,
-        color-mix(in srgb, var(--sage), var(--taupe) 35%),
-        var(--sage) 25%,
-        var(--sage)
-    );
-}
-.service-fold ul {
-    list-style: none;
-    margin: 0;
-    padding: 0;
-    color: #fff;
-    font: 400 7.5cqw/1.85 var(--script);
-}
-.studio-tools {
-    width: 92%;
-    height: auto;
-}
-.rose-slip {
-    --x: 86.3%;
-    --y: 68cqw;
-    --w: 16.1%;
-    --angle: -4deg;
-    --dx: -4.4cqw;
-    --dy: -48.5cqw;
-    --turn: 0.5deg;
-    z-index: 2;
-    aspect-ratio: 0.82;
-    overflow: hidden;
-    background: transparent;
-}
-.rose-slip img {
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-    filter: none;
-    mix-blend-mode: normal;
-    opacity: 1;
-}
-.moving-desk .spread .piece {
-    opacity: clamp(0, (var(--spread) - 0.035) * 3.5, 1);
-}
-@media (hover: none) and (pointer: coarse) {
-    /* A fixed blend layer over the whole screen adds work during scroll. */
-    .moving-desk body::after {
-        display: none;
-    }
-    .moving-desk .front-layer {
-        will-change: transform;
-    }
-    .moving-desk .spread {
-        position: absolute;
-        inset: 0;
-        display: block;
-        will-change: transform, opacity;
-    }
-    .moving-desk .artboard .piece {
-        transform: translate(
-                calc(var(--dx) * var(--t)),
-                calc(var(--dy) * var(--t))
-            )
-            rotate(calc(var(--angle) + var(--turn) * var(--t)));
-    }
-    .moving-desk .front-layer > .piece {
-        --t: 0;
-    }
-    .moving-desk .spread .piece {
-        --t: 1;
-        opacity: 1;
-    }
-}
-.about-flower {
-    --x: 6%;
-    --y: 17cqw;
-    --w: 14%;
-    --angle: -9deg;
-    --dx: 1cqw;
-    --dy: 2cqw;
-    color: #5b6146;
-    z-index: 4;
-    pointer-events: none;
-}
-.about-star {
-    z-index: 6;
-    color: var(--berry);
-}
-.about-star-left {
-    --x: 2.4%;
-    --y: 9.8cqw;
-    --w: 4.1%;
-    --angle: -11deg;
-    --dy: 3cqw;
-}
-.about-star-left-small {
-    --x: 2.25%;
-    --y: 23.5cqw;
-    --w: 2%;
-    --angle: 11deg;
-    --dy: 3cqw;
-}
-.about-star-right {
-    --x: 91%;
-    --y: 8cqw;
-    --w: 4.4%;
-    --angle: 9deg;
-    --dy: 3cqw;
-}
-.about-star-right-small {
-    --x: 95.2%;
-    --y: 13.9cqw;
-    --w: 2.2%;
-    --angle: -8deg;
-    --dy: 3cqw;
-}
-/* A normal document flow also exposes the letters with scripting or motion turned off. */
-:root:not(.moving-desk) .folio {
-    overflow: clip;
-}
-:root:not(.moving-desk) .spread {
-    position: relative;
-    display: grid;
-    align-items: center;
-    grid-template-columns: 1.08fr 0.64fr;
-    gap: 2.4%;
-    width: min(64%, 1000px);
-    margin: 5vw auto 6vw;
-}
-:root:not(.moving-desk) .spread .piece {
+    gap: 3cqw;
+  }
+  .moving-desk .spread :is(.bio-sheet, .services-sheet) {
     position: relative;
     inset: auto;
-    width: 100%;
-    transform: none;
-}
-:root:not(.moving-desk) .rose-slip {
-    display: none;
-}
-:root:not(.moving-desk) .index-sheet {
-    padding: 0 3% 2%;
-}
-:root:not(.moving-desk) .spread :is(.about-star, .about-flower) {
-    position: absolute;
-    left: var(--static-x, auto);
-    right: var(--static-right, auto);
-    top: var(--y);
-    width: var(--w);
-    transform: rotate(var(--angle));
-}
-:root:not(.moving-desk) .about-flower {
-    --static-x: -12%;
-}
-:root:not(.moving-desk) .about-star-left,
-:root:not(.moving-desk) .about-star-left-small {
-    --static-x: -5%;
-}
-:root:not(.moving-desk) .about-star-right,
-:root:not(.moving-desk) .about-star-right-small {
-    --static-right: -5%;
-}
-
-@media (max-aspect-ratio: 1/1) {
-    .folio {
-        --board-width: min(100%, calc(var(--stage-h) * 0.704));
-        --board-ratio: 100 / 142;
-        --travel: max(355px, 84svh);
-    }
-    :where(.front-layer) > .piece {
-        --dy: calc(-146cqw - 6svh);
-    }
-    .front-layer > .backing-folder {
-        --x: 8%;
-        --y: 10cqw;
-        --w: 85%;
-        --dy: calc(-138cqw - 12svh);
-        height: 113cqw;
-    }
-    .front-layer > .rose-paper {
-        --x: 2.8%;
-        --y: 19cqw;
-        --w: 94%;
-        --dy: calc(-144cqw - 7svh);
-        height: 101cqw;
-    }
-    .front-layer > .sage-paper {
-        --x: 13%;
-        --y: 8.7cqw;
-        --w: 68%;
-        --dy: calc(-146cqw - 10svh);
-        height: 115cqw;
-    }
-    .front-layer > .corner-paper {
-        --x: 57%;
-        --y: 111cqw;
-        --w: 38%;
-        height: 21cqw;
-    }
-    .front-layer > .order-slip {
-        --x: 13%;
-        --y: 8.5cqw;
-        --w: 29%;
-    }
-    .tape-top {
-        --x: 11%;
-        --y: 8cqw;
-        --w: 30%;
-        height: 6cqw;
-    }
-    .tape-bottom {
-        --x: 65%;
-        --y: 90cqw;
-        --w: 28%;
-        height: 6cqw;
-    }
-    .disc {
-        --x: 63%;
-        --y: 27.2cqw;
-        --w: 34%;
-    }
-    .fawn-print {
-        --x: 13.5%;
-        --y: 9.9cqw;
-        --w: 39%;
-        --angle: -10deg;
-        --dy: calc(-137cqw - 7svh);
-        padding: 2.5cqw 2.5cqw 7.5cqw;
-    }
-    .print-heart {
-        font-size: 4.6cqw;
-    }
-    .postage-stamp {
-        --x: 58%;
-        --y: 8.7cqw;
-        --w: 15%;
-        --dy: calc(-145cqw - 6svh);
-    }
-    .stamp-print {
-        border-width: 0.8cqw;
-    }
-    .side-stamp {
-        --x: 87%;
-        --y: 72cqw;
-        --w: 10.5%;
-        --dy: calc(-141cqw - 7svh);
-    }
-    .title-paper {
-        --x: 8%;
-        --y: 47.5cqw;
-        --w: 84%;
-        --angle: -3deg;
-        --dy: calc(-158cqw - 6svh);
-        height: 50cqw;
-    }
-    .stitched-name {
-        top: 18%;
-    }
-    .stitched-fawn {
-        right: 7.7%;
-        bottom: 14.5%;
-        width: 22%;
-    }
-    .hero-discipline {
-        top: 78%;
-        left: 6%;
-        width: 68%;
-        font-size: clamp(0.67rem, 2.8cqw, 1.07rem);
-        letter-spacing: 0;
-    }
-    .sprig-left {
-        --x: 3.6%;
-        --y: 18.5cqw;
-        --w: 15.8%;
-    }
-    .sprig-right {
-        --x: 76%;
-        --y: 99cqw;
-        --w: 15%;
-        --angle: 45deg;
-    }
-    .desk-star-left {
-        --x: 3.5%;
-        --y: 91cqw;
-        --w: 6.7%;
-    }
-    .desk-star-top {
-        --x: 83%;
-        --y: 19.5cqw;
-        --w: 6%;
-    }
-    .desk-star-right {
-        --x: 90%;
-        --y: 5cqw;
-        --w: 4.6%;
-    }
-    .desktop-note {
-        --x: 7.5%;
-        --y: 100.5cqw;
-        --w: 68%;
-        --dy: calc(-150cqw - 8svh);
-        min-height: 0;
-    }
-    .note-body {
-        padding: 0.7em 0.65em;
-    }
-
-    .index-sheet {
-        --x: 35%;
-        --y: 37cqw;
-        --w: 52%;
-        --dx: -29.8cqw;
-        --dy: -30.6cqw;
-        --turn: -16deg;
-        padding-inline: 1.7%;
-    }
-    .bio-sheet {
-        --x: 31%;
-        --y: 44cqw;
-        --w: 65.5%;
-        --dx: -16cqw;
-        --dy: -12.5cqw;
-        --turn: 7deg;
-        --bow: 10cqw;
-    }
-    .bio-sheet h2 {
-        font-size: 14cqw;
-    }
-    .letter-body {
-        grid-template-columns: 1fr;
-        gap: 0.6em;
-        font-size: clamp(0.8rem, 5.1cqw, 1.05rem);
-        line-height: 1.22;
-        letter-spacing: -0.025em;
-    }
-    .letter-seal {
-        margin-top: 2%;
-        font-size: max(0.68rem, 4.1cqw);
-        padding: 3% 5%;
-    }
-    .services-sheet {
-        --x: 84%;
-        --y: 166cqw;
-        --w: 28%;
-        --dx: -16cqw;
-        --dy: -108cqw;
-        --turn: -1deg;
-    }
-    .rose-slip {
-        --x: 76%;
-        --y: 162cqw;
-        --w: 24%;
-        --dx: -3cqw;
-        --dy: -132cqw;
-        --turn: 9deg;
-    }
-    .about-star-left {
-        --x: 1.9%;
-        --y: 69cqw;
-        --w: 5.6%;
-    }
-    .about-flower {
-        --x: 2%;
-        --y: 47cqw;
-        --w: 10%;
-    }
-    .about-star-left-small {
-        --x: 9%;
-        --y: 75cqw;
-        --w: 3.7%;
-    }
-    .about-star-right {
-        --x: 85%;
-        --y: 11cqw;
-        --w: 7.1%;
-    }
-    .about-star-right-small {
-        --x: 93%;
-        --y: 20cqw;
-        --w: 4%;
-    }
-    .about-marker {
-        top: min(142vw, var(--stage-h));
-    }
-    :root:not(.moving-desk) .spread {
-        width: min(85%, 490px);
-        grid-template-columns: 1fr;
-        gap: 2rem;
-        margin-block: 3rem;
-    }
-    :root:not(.moving-desk) .bio-sheet {
-        grid-row: 1;
-        padding-block: 1rem;
-    }
-    :root:not(.moving-desk) .services-sheet {
-        flex-direction: row;
-        aspect-ratio: auto;
-    }
-    :root:not(.moving-desk) .service-fold {
-        padding: 5% 2%;
-    }
-    :root:not(.moving-desk) .service-fold ul {
-        font-size: 3.8cqw;
-    }
-}
-@media (max-width: 760px) and (orientation: portrait) {
-    .moving-desk .spread {
-        position: absolute;
-        inset: 0;
-        display: flex;
-        flex-direction: column;
-        align-items: center;
-        justify-content: center;
-        gap: 3cqw;
-    }
-    .moving-desk .spread :is(.bio-sheet, .services-sheet) {
-        position: relative;
-        inset: auto;
-        flex: none;
-        transform: rotate(calc(var(--angle) + var(--turn)));
-    }
-    .moving-desk .bio-sheet {
-        aspect-ratio: auto;
-        padding-block: 3cqw;
-        gap: 2.5cqw;
-    }
-    .moving-desk .letter-body {
-        flex: none;
-        padding-inline: 9%;
-    }
-    .moving-desk .letter-seal {
-        max-width: 70%;
-        margin-top: 0;
-    }
-    .moving-desk .services-sheet {
-        --w: 88%;
-        --turn: -13deg;
-        flex-direction: row;
-        aspect-ratio: auto;
-    }
-    .moving-desk .service-fold {
-        padding: 3% 3.5%;
-        gap: 0.4rem;
-    }
-    .moving-desk .service-fold + .service-fold {
-        border-top: 0;
-        border-left: 1px solid var(--taupe);
-    }
-    .moving-desk .service-fold ul {
-        font-size: clamp(0.72rem, 4cqw, 0.95rem);
-        line-height: 1.55;
-    }
+    flex: none;
+    transform: rotate(calc(var(--angle) + var(--turn)));
+  }
+  .moving-desk .bio-sheet {
+    aspect-ratio: auto;
+    padding-block: 3cqw;
+    gap: 2.5cqw;
+  }
+  .moving-desk .letter-body {
+    flex: none;
+    padding-inline: 9%;
+  }
+  .moving-desk .letter-seal {
+    max-width: 70%;
+    margin-top: 0;
+  }
+  .moving-desk .services-sheet {
+    --w: 88%;
+    --turn: -13deg;
+    flex-direction: row;
+    aspect-ratio: auto;
+  }
+  .moving-desk .service-fold {
+    padding: 3% 3.5%;
+    gap: 0.4rem;
+  }
+  .moving-desk .service-fold + .service-fold {
+    border-top: 0;
+    border-left: 1px solid var(--taupe);
+  }
+  .moving-desk .service-fold ul {
+    font-size: clamp(0.72rem, 4cqw, 0.95rem);
+    line-height: 1.55;
+  }
 }
 @media (max-width: 760px) and (orientation: portrait) and (max-height: 620px) {
-    .moving-desk .bio-sheet {
-        --w: 76%;
-        padding-block: 2cqw;
-        gap: 1.5cqw;
-    }
-    .moving-desk .letter-body {
-        font-size: .79rem;
-        gap: .4em;
-    }
+  .moving-desk .bio-sheet {
+    --w: 76%;
+    padding-block: 2cqw;
+    gap: 1.5cqw;
+  }
+  .moving-desk .letter-body {
+    font-size: 0.79rem;
+    gap: 0.4em;
+  }
 }
 @media (max-width: 350px) and (orientation: portrait) {
-    .folio {
-        --board-ratio: 100 / 153;
-        --board-width: min(100%, calc(var(--stage-h) / 1.53));
-    }
-    .desktop-note {
-        --w: 70%;
-    }
-    .about-marker {
-        top: min(153vw, var(--stage-h));
-    }
+  .folio {
+    --board-ratio: 100 / 153;
+    --board-width: min(100%, calc(var(--stage-h) / 1.53));
+  }
+  .desktop-note {
+    --w: 70%;
+  }
+  .about-marker {
+    top: min(153vw, var(--stage-h));
+  }
 }
 @media (max-height: 570px) and (orientation: landscape) {
-    .desktop-note {
-        --y: 33.5cqw;
-        --w: 32%;
-        min-height: calc(10 * var(--note-unit));
-    }
-    .note-bar {
-        font-size: 0.7rem;
-    }
-    .note-body {
-        padding: 0.65em 0.7em;
-        font-size: 0.78rem;
-    }
+  .desktop-note {
+    --y: 33.5cqw;
+    --w: 32%;
+    min-height: calc(10 * var(--note-unit));
+  }
+  .note-bar {
+    font-size: 0.7rem;
+  }
+  .note-body {
+    padding: 0.65em 0.7em;
+    font-size: 0.78rem;
+  }
 }
 @media (max-height: 360px) and (orientation: landscape) {
-    .desktop-note {
-        --x: 1%;
-        --y: 25.5cqw;
-        --w: 37.5%;
-    }
+  .desktop-note {
+    --x: 1%;
+    --y: 25.5cqw;
+    --w: 37.5%;
+  }
 }

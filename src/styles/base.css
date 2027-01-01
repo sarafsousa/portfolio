@@ -1,18 +1,18 @@
 @font-face {
-  font-family: 'Homemade Apple';
-  src: url('/fonts/homemade-apple-latin.woff2') format('woff2');
+  font-family: "Homemade Apple";
+  src: url("/fonts/homemade-apple-latin.woff2") format("woff2");
   font-weight: 400;
   font-display: swap;
 }
 @font-face {
   font-family: Alata;
-  src: url('/fonts/alata-latin.woff2') format('woff2');
+  src: url("/fonts/alata-latin.woff2") format("woff2");
   font-weight: 400;
   font-display: swap;
 }
 @font-face {
   font-family: Caveat;
-  src: url('/fonts/caveat-latin.woff2') format('woff2');
+  src: url("/fonts/caveat-latin.woff2") format("woff2");
   font-weight: 400 600;
   font-display: swap;
 }
@@ -43,40 +43,75 @@
   scrollbar-color: var(--taupe) var(--paper);
   scrollbar-width: thin;
 }
-* { box-sizing: border-box; }
+* {
+  box-sizing: border-box;
+}
 html {
   scroll-padding-top: var(--nav-h);
   scroll-behavior: smooth;
 }
-body { margin: 0; }
+body {
+  margin: 0;
+}
 body::after {
-  content: '';
+  content: "";
   position: fixed;
   inset: 0;
   z-index: 81;
   pointer-events: none;
   background: var(--grain) repeat;
   background-size: 220px;
-  opacity: .072;
+  opacity: 0.072;
   mix-blend-mode: multiply;
 }
 .page-paper {
-  background: var(--fibres) center / 360px, var(--paper);
+  background:
+    var(--fibres) center / 360px,
+    var(--paper);
   background-blend-mode: soft-light;
   min-height: 100svh;
 }
-main { display: flow-root; }
-img { display: block; max-width: 100%; }
-figure, h1, h2, h3, p, dl, dd { margin: 0; }
-button, input { font: inherit; }
-button, a { -webkit-tap-highlight-color: transparent; }
-button { color: inherit; cursor: pointer; }
-a { color: inherit; }
-a:focus-visible, button:focus-visible, summary:focus-visible {
+main {
+  display: flow-root;
+}
+img {
+  display: block;
+  max-width: 100%;
+}
+figure,
+h1,
+h2,
+h3,
+p,
+dl,
+dd {
+  margin: 0;
+}
+button,
+input {
+  font: inherit;
+}
+button,
+a {
+  -webkit-tap-highlight-color: transparent;
+}
+button {
+  color: inherit;
+  cursor: pointer;
+}
+a {
+  color: inherit;
+}
+a:focus-visible,
+button:focus-visible,
+summary:focus-visible {
   outline: 2px solid var(--berry);
   outline-offset: 5px;
 }
-::selection { color: var(--ink); background-color: var(--blush); }
+::selection {
+  color: var(--ink);
+  background-color: var(--blush);
+}
 .sr-only {
   position: absolute;
   width: 1px;
@@ -93,35 +128,51 @@ a:focus-visible, button:focus-visible, summary:focus-visible {
   z-index: 100;
   left: 12px;
   top: -5rem;
-  padding: .8rem 1rem;
+  padding: 0.8rem 1rem;
   background: white;
 }
-.skip-link:focus { top: 6px; }
+.skip-link:focus {
+  top: 6px;
+}
 .script {
   font-family: var(--script);
   font-weight: 400;
 }
 /* Use the cropped bounds of each piece without editing the source artboards. */
-.art-stitch, .art-image { display: block; aspect-ratio: var(--art-ratio); }
-.art-image { background: var(--art-image) var(--art-position) / var(--art-size) no-repeat; }
+.art-stitch,
+.art-image {
+  display: block;
+  aspect-ratio: var(--art-ratio);
+}
+.art-image {
+  background: var(--art-image) var(--art-position) / var(--art-size) no-repeat;
+}
 .art-stitch {
   background-color: currentColor;
   mask: var(--art-image) var(--art-position) / var(--art-size) no-repeat;
 }
-.small-label, .main-nav, .menu-toggle, .text-link {
+.small-label,
+.main-nav,
+.menu-toggle,
+.text-link {
   font-family: var(--label);
   font-weight: 750;
   text-transform: uppercase;
 }
-.small-label { font-size: .8125rem; letter-spacing: .045em; }
+.small-label {
+  font-size: 0.8125rem;
+  letter-spacing: 0.045em;
+}
 .text-link {
   display: inline-block;
-  font-size: .8125rem;
-  letter-spacing: .025em;
+  font-size: 0.8125rem;
+  letter-spacing: 0.025em;
   text-decoration-thickness: 1px;
-  text-underline-offset: .35em;
+  text-underline-offset: 0.35em;
 }
-.text-link:hover { text-decoration-thickness: 2px; }
+.text-link:hover {
+  text-decoration-thickness: 2px;
+}
 
 .masthead {
   position: sticky;
@@ -132,7 +183,9 @@ a:focus-visible, button:focus-visible, summary:focus-visible {
   place-items: center;
   isolation: isolate;
   color: var(--berry);
-  background: var(--fibres) center / 360px, var(--paper);
+  background:
+    var(--fibres) center / 360px,
+    var(--paper);
   background-blend-mode: soft-light;
 }
 .wordmark {
@@ -142,9 +195,9 @@ a:focus-visible, button:focus-visible, summary:focus-visible {
   text-decoration: none;
   font-size: clamp(2rem, 3.35vw, 3.75rem);
   line-height: 1;
-  letter-spacing: -.045em;
-  padding: .02em .16em .1em;
-  transform: translateY(.19em);
+  letter-spacing: -0.045em;
+  padding: 0.02em 0.16em 0.1em;
+  transform: translateY(0.19em);
 }
 .main-nav {
   position: absolute;
@@ -154,8 +207,8 @@ a:focus-visible, button:focus-visible, summary:focus-visible {
   grid-template-columns: auto auto 1fr auto auto;
   column-gap: clamp(18px, 3.15vw, 68px);
   pointer-events: none;
-  font-size: clamp(.875rem, 1.02vw, 1.1rem);
-  letter-spacing: -.037em;
+  font-size: clamp(0.875rem, 1.02vw, 1.1rem);
+  letter-spacing: -0.037em;
 }
 .main-nav a {
   position: relative;
@@ -164,29 +217,50 @@ a:focus-visible, button:focus-visible, summary:focus-visible {
   text-decoration: none;
   width: max-content;
 }
-.main-nav a:nth-child(3) { grid-column: 4; }
-.main-nav a:nth-child(4) { grid-column: 5; }
+.main-nav a:nth-child(3) {
+  grid-column: 4;
+}
+.main-nav a:nth-child(4) {
+  grid-column: 5;
+}
 .main-nav a::after {
-  content: '';
+  content: "";
   position: absolute;
   inset: auto 0 6px;
   height: 1px;
   background: currentColor;
   transform: scaleX(0);
   transform-origin: left;
-  transition: transform .22s;
+  transition: transform 0.22s;
 }
-.main-nav a:hover::after, .main-nav a:focus-visible::after,
-.main-nav a[aria-current]::after { transform: scaleX(1); }
-.menu-toggle { display: none; }
+.main-nav a:hover::after,
+.main-nav a:focus-visible::after,
+.main-nav a[aria-current]::after {
+  transform: scaleX(1);
+}
+.menu-toggle {
+  display: none;
+}
 
 @media (max-width: 760px) {
-  :root { --nav-h: 64px; }
-  .wordmark { font-size: 1.95rem; transform: translateY(.11em); }
-  .masthead:not([data-ready]) { height: auto; padding: .4rem 0; }
+  :root {
+    --nav-h: 64px;
+  }
+  .wordmark {
+    font-size: 1.95rem;
+    transform: translateY(0.11em);
+  }
+  .masthead:not([data-ready]) {
+    height: auto;
+    padding: 0.4rem 0;
+  }
   .masthead:not([data-ready]) .main-nav {
-    position: static; display: flex; justify-content: center;
-    gap: 1rem; font-size: .74rem; flex-wrap: wrap;
+    position: static;
+    display: flex;
+    justify-content: center;
+    gap: 1rem;
+    font-size: 0.74rem;
+    flex-wrap: wrap;
   }
   .masthead[data-ready] .main-nav {
     display: none;
@@ -195,24 +269,46 @@ a:focus-visible, button:focus-visible, summary:focus-visible {
     padding: 1rem 1.45rem 1.35rem;
     border-block: 1px solid var(--taupe);
     box-shadow: 0 7px 12px #3b30211a;
-    font-size: .95rem;
+    font-size: 0.95rem;
   }
   .masthead[data-ready].menu-open .main-nav {
-    display: flex; flex-direction: column; align-items: stretch; gap: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 0;
     pointer-events: auto;
   }
   .masthead[data-ready] .menu-toggle {
-    display: flex; align-items: center; gap: .48rem;
-    position: absolute; right: clamp(12px, 3.5vw, 24px); top: 50%;
-    transform: translateY(-50%); z-index: 2;
-    border: 0; background: none; padding: 12px 0 12px 7px;
-    font-size: .75rem; letter-spacing: -.025em;
+    display: flex;
+    align-items: center;
+    gap: 0.48rem;
+    position: absolute;
+    right: clamp(12px, 3.5vw, 24px);
+    top: 50%;
+    transform: translateY(-50%);
+    z-index: 2;
+    border: 0;
+    background: none;
+    padding: 12px 0 12px 7px;
+    font-size: 0.75rem;
+    letter-spacing: -0.025em;
   }
-  .menu-lines { width: 14px; height: 7px; border-block: 1px solid; }
+  .menu-lines {
+    width: 14px;
+    height: 7px;
+    border-block: 1px solid;
+  }
 }
 @media (max-width: 365px) {
-  .wordmark { font-size: 1.55rem; }
+  .wordmark {
+    font-size: 1.55rem;
+  }
 }
 @media (prefers-reduced-motion: reduce) {
-  *, *::before, *::after { scroll-behavior: auto !important; transition-duration: 0s !important; }
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    transition-duration: 0s !important;
+  }
 }
