@@ -15,7 +15,7 @@ const { project, next } = Astro.props;
 
 <Layout title={`${project.title} - ${studio.name}`} description={project.description}>
   <article class="project-detail">
-    <a class="text-link" href="/#work">Back to selected work</a>
+    <a class="text-link" href={`${import.meta.env.BASE_URL}/#work`}>Back to selected work</a>
     <div class="project-spread">
       <div class="project-specimen"><WorkCover project={project} eager /></div>
       <div class="project-notes">
@@ -29,6 +29,6 @@ const { project, next } = Astro.props;
       <img src={imagePath(project.companion)} alt={project.companion.alt} width={project.companion.width} height={project.companion.height} loading="lazy" />
       <figcaption>{project.companion.title}</figcaption>
     </figure>
-    <div class="project-end"><span class="small-label">Next project</span><a class="script" href={`/work/${next.slug}/`}>{next.title}</a></div>
+    <div class="project-end"><span class="small-label">Next project</span><a class="script" href={`${import.meta.env.BASE_URL}/work/${next.slug}/`}>{next.title}</a></div>
   </article>
 </Layout>

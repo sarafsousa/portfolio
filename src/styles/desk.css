@@ -93,7 +93,7 @@
 }
 
 .torn-paper {
-  mask: url("/images/torn-paper-edges.png") center / 100% 100% no-repeat;
+  mask: url("/portfolio/images/torn-paper-edges.png") center / 100% 100% no-repeat;
 }
 .torn-paper,
 .fawn-fabric,
@@ -204,7 +204,7 @@
   --dx: 5.5cqw;
   z-index: 2;
   aspect-ratio: 1;
-  background: url("/images/objects/compact-disc.webp") center / contain
+  background: url("/portfolio/images/objects/compact-disc.webp") center / contain
     no-repeat;
   filter: drop-shadow(0.1cqw 0.2cqw 0.25cqw #39293130);
 }
@@ -336,7 +336,7 @@
   position: absolute;
   inset: -0.8% 0.6% 1.4% -0.55%;
   transform: rotate(0.4deg);
-  mask: url("/images/torn-paper-edges.png") center / 100% 100% no-repeat;
+  mask: url("/portfolio/images/torn-paper-edges.png") center / 100% 100% no-repeat;
   background:
     var(--fibres) center / 250px,
     color-mix(in srgb, var(--paper) 85%, white);

@@ -2,7 +2,7 @@
 import { deskArt } from '../data/desk-art';
 import { selectedWork } from '../data/selected-work';
 
-const artwork = '/images/selected-work';
+const artwork = `${import.meta.env.BASE_URL}/images/selected-work`;
 ---
 
 <section class="selected-work" id="work" aria-labelledby="work-title">
@@ -13,7 +13,7 @@ const artwork = '/images/selected-work';
     {selectedWork.map(project => (
       <li class="work-tile">
         <a class="work-polaroid" href={`${artwork}/${project.slug}.svg`} data-work={project.slug} data-title={project.title}>
-          <img src={project.slug === 'creative-practice' ? '/images/flor.png' : `${artwork}/${project.slug}-cover.svg`} alt="" width="342" height="354" loading="lazy" decoding="async" />
+          <img src={project.slug === 'creative-practice' ? `${import.meta.env.BASE_URL}/images/flor.png` : `${artwork}/${project.slug}-cover.svg`} alt="" width="342" height="354" loading="lazy" decoding="async" />
           <span>{project.category}</span>
         </a>
       </li>

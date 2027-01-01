@@ -1,18 +1,18 @@
 @font-face {
   font-family: "Homemade Apple";
-  src: url("/fonts/homemade-apple-latin.woff2") format("woff2");
+  src: url("/portfolio/fonts/homemade-apple-latin.woff2") format("woff2");
   font-weight: 400;
   font-display: swap;
 }
 @font-face {
   font-family: Alata;
-  src: url("/fonts/alata-latin.woff2") format("woff2");
+  src: url("/portfolio/fonts/alata-latin.woff2") format("woff2");
   font-weight: 400;
   font-display: swap;
 }
 @font-face {
   font-family: Caveat;
-  src: url("/fonts/caveat-latin.woff2") format("woff2");
+  src: url("/portfolio/fonts/caveat-latin.woff2") format("woff2");
   font-weight: 400 600;
   font-display: swap;
 }
@@ -27,8 +27,8 @@
   --paper: color-mix(in srgb, var(--cream) 66%, #fff5f1);
   --ink: #392931;
   --pencil: #59454a;
-  --fibres: url('/images/paper-fibres.webp');
-  --grain: url('/images/paper-grain.webp');
+  --fibres: url('/portfolio/images/paper-fibres.webp');
+  --grain: url('/portfolio/images/paper-grain.webp');
   --script: 'Homemade Apple', 'Brush Script MT', cursive;
   --sans: Alata, Arial, sans-serif;
   --label: Alata, Arial, sans-serif;

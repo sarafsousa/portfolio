@@ -7,7 +7,7 @@ import { studio } from '../data/portfolio';
   <div class="postcard">
     <span class="art-stitch contact-lily" style={deskArt.lily} aria-hidden="true"></span>
     <div class="postcard-message">
-      <h2 id="contact-title"><img src="/images/contact-me.svg" width="439" height="87" alt="Contact me" loading="lazy" decoding="async" /></h2>
+      <h2 id="contact-title"><img src={`${import.meta.env.BASE_URL}/images/contact-me.svg`} width="439" height="87" alt="Contact me" loading="lazy" decoding="async" /></h2>
       <p>For design inquiries, collaborations<br class="postcard-line-break" /> or any work-related opportunities.</p>
       <span class="sign-off">xoxo, <b class="script">{studio.designer}</b></span>
     </div>

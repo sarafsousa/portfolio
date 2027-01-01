@@ -4,7 +4,7 @@ interface Props {
 }
 ---
 
-<img class:list={['stitched-star', Astro.props.class]} src="/images/estrela.svg" width="201" height="219" alt="" />
+<img class:list={['stitched-star', Astro.props.class]} src={`${import.meta.env.BASE_URL}/images/estrela.svg`} width="201" height="219" alt="" />
 
 <style>
   .stitched-star {

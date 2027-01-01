@@ -70,7 +70,7 @@ export const photographs = {
 
 export type Photograph = (typeof photographs)[keyof typeof photographs];
 export const imagePath = (photo: Photograph) =>
-  `/images/stock/${photo.file}.webp`;
+  `${import.meta.env.BASE_URL}/images/stock/${photo.file}.webp`;
 
 export const pinboard = [
   photographs.flower,

@@ -67,10 +67,10 @@ import '../styles/desk.css';
           <StitchedStar class={`piece about-star ${position}`} />
         ))}
         <!-- <div class="piece rose-slip" aria-hidden="true">
-          <img src="/images/flor.png" width="338" height="382" loading="lazy" decoding="async" fetchpriority="low" alt="" />
+          <img src={`${import.meta.env.BASE_URL}/images/flor.png`} width="338" height="382" loading="lazy" decoding="async" fetchpriority="low" alt="" />
         </div> -->
         <article class="piece bio-sheet torn-paper" aria-labelledby="about-title">
-          <h2 id="about-title" class="about-title"><img src="/images/about-me-ponto-cruz.svg" alt="About me" width="312" height="63" loading="lazy" decoding="async" /></h2>
+          <h2 id="about-title" class="about-title"><img src={`${import.meta.env.BASE_URL}/images/about-me-ponto-cruz.svg`} alt="About me" width="312" height="63" loading="lazy" decoding="async" /></h2>
           <div class="letter-body">{studio.about.map(paragraph => <p>{paragraph}</p>)}</div>
           <a class="letter-seal" href="#work">View selected work</a>
         </article>
@@ -79,7 +79,7 @@ import '../styles/desk.css';
             <ul>{studio.practice.map(item => <li>{item}</li>)}</ul>
           </div>
           <div class="service-fold">
-            <img class="studio-tools" src="/images/tech.svg" width="211" height="128"
+            <img class="studio-tools" src={`${import.meta.env.BASE_URL}/images/tech.svg`} width="211" height="128"
               alt="Adobe Illustrator, InDesign, Photoshop, Figma and Procreate" />
           </div>
         </aside>
