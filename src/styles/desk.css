@@ -650,8 +650,8 @@
     flex-direction: column;
     align-items: center;
     justify-content: flex-start;
-    gap: 5%;
-    padding: 0.6% 0 1.1%;
+    gap: 3.5%;
+    padding: 0.6% 0 1.8%;
     background: linear-gradient(
         115deg,
         color-mix(in srgb, var(--bio-paper), white 12%),
@@ -683,15 +683,17 @@
     align-content: start;
     grid-template-columns: 1fr;
     flex: 1;
+    min-height: 0;
     width: 100%;
-    gap: 0.6em;
-    font-size: clamp(0.92rem, 5.5cqw, 1.45rem);
-    line-height: 1.4;
+    gap: 0.5em;
+    font-size: clamp(0.65rem, 4.3cqw, 1.45rem);
+    line-height: 1.35;
     letter-spacing: -0.035em;
 }
 .letter-seal {
     position: relative;
     z-index: 1;
+    flex-shrink: 0;
     margin-top: auto;
     margin-bottom: 2.5%;
     max-width: 42%;
